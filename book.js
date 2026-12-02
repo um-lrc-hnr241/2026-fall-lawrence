@@ -163,7 +163,7 @@ async function showPage(index, { push = false, focus = true, animate = true } = 
 
   activeTurn = leaf;
   stage.append(leaf);
-  await Promise.allSettled(leaf.getAnimations({ subtree: true }).map((animation) => animation.finished));
+  await Promise.allSettled(leaf.getAnimations().map((animation) => animation.finished));
 
   if (request !== navigation) return;
   if (backward) render();
