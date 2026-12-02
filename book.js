@@ -25,9 +25,8 @@ rightPage.append(cover);
 stage.append(leftPage, rightPage);
 document.body.classList.add("bound-book");
 
-function copyTurningPage(page, scrollTop) {
+function copyTurningPage(page) {
   const copy = page.cloneNode(true);
-  copy.style.marginTop = `-${scrollTop}px`;
   copy.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
   copy.querySelectorAll("object, iframe, embed").forEach((attachment) => {
     const placeholder = document.createElement("div");
@@ -39,7 +38,7 @@ function copyTurningPage(page, scrollTop) {
   return copy;
 }
 
-function createTurningLeaf(page, backward, coverTurn, scrollTop) {
+function createTurningLeaf(page, backward, coverTurn) {
   const leaf = document.createElement("div");
   leaf.className = "book-turn";
   leaf.classList.toggle("reverse", backward);
@@ -47,6 +46,7 @@ function createTurningLeaf(page, backward, coverTurn, scrollTop) {
   leaf.inert = true;
   leaf.setAttribute("aria-hidden", "true");
   leaf.style.setProperty("--leaf-width", `${rightPage.clientWidth}px`);
+  leaf.style.height = `${rightPage.offsetHeight}px`;
 
   // The outer part bends at a second hinge. Each part renders both faces.
   for (const part of ["spine", "edge"]) {
@@ -54,7 +54,7 @@ function createTurningLeaf(page, backward, coverTurn, scrollTop) {
     segment.className = `book-turn-part book-turn-${part}`;
     const front = document.createElement("div");
     front.className = "book-turn-face book-turn-front";
-    front.append(copyTurningPage(page, scrollTop));
+    front.append(copyTurningPage(page));
 
     const back = document.createElement("div");
     back.className = "book-turn-face book-turn-back";
@@ -122,7 +122,6 @@ async function showPage(index, { push = false, focus = true, animate = true } = 
     if (request !== navigation) return;
     pageIndex = index;
     rightPage.replaceChildren(paper);
-    rightPage.scrollTop = 0;
     leftPage.hidden = index === 0;
     stage.classList.toggle("book-open", index > 0);
     controls.hidden = index === 0;
@@ -157,7 +156,7 @@ async function showPage(index, { push = false, focus = true, animate = true } = 
   }
 
   const movingPage = backward ? paper : rightPage.firstElementChild;
-  const leaf = createTurningLeaf(movingPage, backward, coverTurn, backward ? 0 : rightPage.scrollTop);
+  const leaf = createTurningLeaf(movingPage, backward, coverTurn);
   if (!backward) render();
   if (index === 0) stage.classList.remove("book-open");
 

@@ -67,8 +67,8 @@
   display: block;
   padding: clamp(2.1rem, 5vw, 4rem) clamp(1.7rem, 6vw, 4.7rem) 2.15rem;
   text-align: center;
-  color: #29231f;
-  background: #fff;
+  color: #ffe7b0;
+  background: transparent;
   text-decoration: none;
 }
 
@@ -128,7 +128,7 @@
 }
 
 .cover-link:hover .cover-action {
-  color: #29231f;
+  color: #fff5d8;
   border-color: currentColor;
 }
 
@@ -261,12 +261,12 @@
 }
 
 .bound-book .book-main {
-  max-width: 82rem;
+  max-width: 96rem;
 }
 
 .bound-book .book-stage {
   width: 50%;
-  height: clamp(28rem, 75svh, 43rem);
+  min-height: clamp(31rem, 72svh, 46rem);
   margin-left: 50%;
   transform: translateX(-50%);
   transition: transform 720ms cubic-bezier(0.4, 0, 0.25, 1);
@@ -283,24 +283,23 @@
 
 .book-right,
 .book-left {
-  position: absolute;
-  inset: 0;
   border-radius: 0 0.5rem 0.5rem 0;
 }
 
 .book-right {
-  overflow: auto;
+  position: relative;
+  min-height: inherit;
+  display: flow-root;
   background:
     linear-gradient(90deg, #b1976970, transparent 2.5rem),
     radial-gradient(ellipse at 45% 35%, #fff7e3 38%, #ebd7ae);
   box-shadow: 2px 3px #f1ddb7, 4px 5px #aa8b64, 6px 7px #ecd8b3,
     9px 10px #4f2a1b, 12px 14px 27px #140a06b0;
-  scrollbar-color: #8c6a4c transparent;
 }
 
 .book-left {
-  left: -100%;
-  right: 100%;
+  position: absolute;
+  inset: 0 100% 0 -100%;
   border-radius: 0.5rem 0 0 0.5rem;
   background:
     linear-gradient(270deg, #43281862, transparent 2.6rem),
@@ -327,13 +326,12 @@
 }
 
 .bound-book .book-paper {
-  min-height: 100%;
   background: none;
   color: #30261e;
 }
 
 .bound-book .book-cover {
-  min-height: 100%;
+  min-height: clamp(31rem, 72svh, 46rem);
 }
 
 .bound-book .cover-link {
