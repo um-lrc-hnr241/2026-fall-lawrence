@@ -38,7 +38,6 @@
 }
 
 .book-stage {
-  view-transition-name: lawrence-book-page;
   position: relative;
   background: #f6ead1;
   border-radius: 0.18rem 0.6rem 0.6rem 0.18rem;
@@ -230,93 +229,6 @@
   margin-left: auto;
 }
 
-/* The two snapshots share a spine. The leaf lifts while the page below settles. */
-html {
-  --turn-duration: 740ms;
-  --turn-ease: cubic-bezier(0.35, 0.08, 0.22, 1);
-  --leaf-shadow: #28180c80;
-}
-
-html.book-cover-turn {
-  --turn-duration: 920ms;
-  --leaf-shadow: #321805c7;
-}
-
-::view-transition {
-  pointer-events: none;
-}
-
-::view-transition-old(root),
-::view-transition-new(root),
-::view-transition-group(lawrence-book-page) {
-  animation: none;
-}
-
-::view-transition-image-pair(lawrence-book-page) {
-  perspective: 1450px;
-  perspective-origin: 12% 52%;
-  isolation: auto;
-}
-
-::view-transition-old(lawrence-book-page),
-::view-transition-new(lawrence-book-page) {
-  block-size: auto;
-  mix-blend-mode: normal;
-  transform-origin: left center;
-  backface-visibility: hidden;
-}
-
-::view-transition-old(lawrence-book-page) {
-  z-index: 1;
-  animation: lift-book-leaf var(--turn-duration) var(--turn-ease) both;
-}
-
-::view-transition-new(lawrence-book-page) {
-  z-index: 0;
-  animation: settle-book-page var(--turn-duration) var(--turn-ease) both;
-}
-
-.book-backward::view-transition-old(lawrence-book-page) {
-  z-index: 0;
-  animation-name: settle-book-page;
-  animation-direction: reverse;
-}
-
-.book-backward::view-transition-new(lawrence-book-page) {
-  z-index: 1;
-  animation-name: lift-book-leaf;
-  animation-direction: reverse;
-}
-
-@keyframes lift-book-leaf {
-  0% {
-    transform: rotateY(0deg) rotateX(0deg) translateZ(0);
-    filter: brightness(1) drop-shadow(0 0 0 transparent);
-  }
-
-  38% {
-    transform: rotateY(-44deg) rotateX(5deg) translateZ(18px);
-    filter: brightness(1.06) drop-shadow(14px 16px 12px var(--leaf-shadow));
-  }
-
-  100% {
-    transform: rotateY(-112deg) rotateX(0deg) translateZ(0);
-    filter: brightness(0.66) drop-shadow(3px 4px 5px var(--leaf-shadow));
-  }
-}
-
-@keyframes settle-book-page {
-  0% {
-    transform: rotateY(5deg) rotateX(-3deg) translateZ(-20px);
-    filter: brightness(0.76);
-  }
-
-  100% {
-    transform: rotateY(0deg) rotateX(0deg) translateZ(0);
-    filter: brightness(1);
-  }
-}
-
 @media (max-width: 36rem) {
   .cover-link {
     padding-bottom: 3.3rem;
@@ -342,9 +254,279 @@ html.book-cover-turn {
   .weed-toggle {
     display: none;
   }
+}
 
-  ::view-transition-old(lawrence-book-page),
-  ::view-transition-new(lawrence-book-page) {
-    animation: none;
+.home-page.bound-book {
+  overflow-x: clip;
+}
+
+.bound-book .book-main {
+  max-width: 82rem;
+}
+
+.bound-book .book-stage {
+  width: 50%;
+  height: clamp(28rem, 75svh, 43rem);
+  margin-left: 50%;
+  transform: translateX(-50%);
+  transition: transform 720ms cubic-bezier(0.4, 0, 0.25, 1);
+  perspective: clamp(66rem, 125vw, 112rem);
+  perspective-origin: 5% 48%;
+  background: #402315;
+  border-radius: 0 0.6rem 0.6rem 0;
+  box-shadow: none;
+}
+
+.bound-book .book-stage.book-open {
+  transform: translateX(0);
+}
+
+.book-right,
+.book-left {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.book-right {
+  overflow: auto;
+  background:
+    linear-gradient(90deg, #b1976970, transparent 2.5rem),
+    radial-gradient(ellipse at 45% 35%, #fff7e3 38%, #ebd7ae);
+  box-shadow: 2px 3px #f1ddb7, 4px 5px #aa8b64, 6px 7px #ecd8b3,
+    9px 10px #4f2a1b, 12px 14px 27px #140a06b0;
+  scrollbar-color: #8c6a4c transparent;
+}
+
+.book-left {
+  left: -100%;
+  right: 100%;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background:
+    linear-gradient(270deg, #43281862, transparent 2.6rem),
+    radial-gradient(ellipse at 54% 40%, #fdf1d4, #e4cb9e);
+  box-shadow: -2px 3px #e7cda3, -4px 5px #a88860, -6px 7px #e1c69e,
+    -9px 10px #4b291b, -12px 14px 27px #140a06a6;
+}
+
+.book-left::before,
+.book-turn-verso::before {
+  content: "";
+  position: absolute;
+  inset: clamp(0.7rem, 2.8vw, 2.25rem);
+  border: 3px double #926b424f;
+}
+
+.book-left::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  inset-block: 0;
+  width: 4px;
+  background: #473022;
+}
+
+.bound-book .book-paper {
+  min-height: 100%;
+  background: none;
+  color: #30261e;
+}
+
+.bound-book .book-cover {
+  min-height: 100%;
+}
+
+.bound-book .cover-link {
+  padding: clamp(1.6rem, 5vh, 3.25rem) clamp(1.3rem, 5vw, 3.4rem) 3.8rem;
+  background: transparent;
+  color: #ffe7b0;
+}
+
+.bound-book .cover-link h1 {
+  font-size: clamp(2rem, 4.1vw, 4.65rem);
+  line-height: 0.99;
+}
+
+.bound-book .cover-link:hover .cover-action {
+  color: #fff5d8;
+}
+
+.bound-book .cover-art {
+  height: clamp(5rem, 17svh, 9rem);
+}
+
+.bound-book .book-paper .team-grid {
+  gap: clamp(0.45rem, 1.4vw, 1rem);
+}
+
+.bound-book .book-paper .team-card {
+  padding: clamp(0.3rem, 1vw, 0.7rem);
+}
+
+.bound-book .book-paper .team-card h2 {
+  font-size: clamp(0.9rem, 1.65vw, 1.25rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.book-turn {
+  --turn-time: 850ms;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  animation: swing-leaf var(--turn-time) cubic-bezier(0.43, 0.12, 0.26, 0.98) both;
+}
+
+.book-turn.cover-turn {
+  --turn-time: 1050ms;
+}
+
+.book-turn-part {
+  position: absolute;
+  inset-block: 0;
+  transform-style: preserve-3d;
+}
+
+.book-turn-spine {
+  left: 0;
+  width: 74%;
+}
+
+.book-turn-edge {
+  left: 74%;
+  right: 0;
+  transform-origin: left center;
+  animation: bend-leaf var(--turn-time) ease-in-out both;
+}
+
+.cover-turn .book-turn-edge {
+  animation: none;
+}
+
+.book-turn.reverse,
+.book-turn.reverse .book-turn-edge {
+  animation-direction: reverse;
+}
+
+.book-turn-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.book-turn-face > article {
+  width: var(--leaf-width);
+}
+
+.book-turn-edge .book-turn-front > article,
+.book-turn-spine .book-turn-back > article {
+  position: relative;
+}
+
+.book-turn-edge .book-turn-front > article {
+  left: calc(-0.74 * var(--leaf-width));
+}
+
+.book-turn-spine .book-turn-back > article {
+  left: calc(-0.26 * var(--leaf-width));
+}
+
+.book-turn-front {
+  background:
+    linear-gradient(90deg, #b1976970, transparent 2.5rem),
+    #fff2d5;
+  transform: translateZ(0.35px);
+}
+
+.book-turn-back {
+  background: #eddbb6;
+  transform: rotateY(180deg) translateZ(0.35px);
+}
+
+.cover-turn .book-turn-front {
+  transform: translateZ(3px);
+}
+
+.cover-turn .book-turn-back {
+  transform: rotateY(180deg) translateZ(3px);
+}
+
+.cover-turn .book-turn-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 6px;
+  background: linear-gradient(90deg, #381b0e, #a16b43, #381b0e);
+  transform: translateX(50%) rotateY(90deg);
+}
+
+.book-turn-verso {
+  position: relative;
+  height: 100%;
+  background:
+    linear-gradient(270deg, #43281862, transparent 2.6rem),
+    radial-gradient(ellipse at 54% 40%, #fdf1d4, #e4cb9e);
+}
+
+.book-turn-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #332217;
+  opacity: 0;
+  animation: leaf-shade var(--turn-time) ease-in-out both;
+}
+
+.book-turn.reverse .book-turn-face::after {
+  animation-direction: reverse;
+}
+
+.book-turn-attachment {
+  display: block;
+  height: clamp(30rem, 75vh, 54rem);
+  border: 1px solid #b69771;
+  background: #eee1c6;
+}
+
+@keyframes swing-leaf {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+
+@keyframes bend-leaf {
+  0%, 100% { transform: rotateY(0deg); }
+  36% { transform: rotateY(27deg); }
+  72% { transform: rotateY(-14deg); }
+}
+
+@keyframes leaf-shade {
+  0%, 100% { opacity: 0; }
+  45% { opacity: 0.32; }
+}
+
+@media (max-width: 48rem) {
+  .bound-book .book-stage,
+  .bound-book .book-stage.book-open {
+    width: calc(100% - 0.7rem);
+    margin-inline: auto;
+    transform: none;
+  }
+
+  .bound-book .cover-link h1 {
+    font-size: clamp(2rem, 7.5vw, 3.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bound-book .book-stage {
+    transition: none;
+  }
+
+  .book-turn {
+    display: none;
   }
 }

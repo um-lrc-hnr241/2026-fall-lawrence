@@ -15,6 +15,59 @@ let pageIndex = 0;
 let navigation = 0;
 let activeTurn;
 
+const leftPage = document.createElement("div");
+leftPage.className = "book-left";
+leftPage.setAttribute("aria-hidden", "true");
+leftPage.hidden = true;
+const rightPage = document.createElement("div");
+rightPage.className = "book-right";
+rightPage.append(cover);
+stage.append(leftPage, rightPage);
+document.body.classList.add("bound-book");
+
+function copyTurningPage(page, scrollTop) {
+  const copy = page.cloneNode(true);
+  copy.style.marginTop = `-${scrollTop}px`;
+  copy.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+  copy.querySelectorAll("object, iframe, embed").forEach((attachment) => {
+    const placeholder = document.createElement("div");
+    placeholder.className = "book-turn-attachment";
+    attachment.replaceWith(placeholder);
+  });
+  const canvas = copy.querySelector("canvas");
+  if (canvas) canvas.getContext("2d")?.drawImage(page.querySelector("canvas"), 0, 0);
+  return copy;
+}
+
+function createTurningLeaf(page, backward, coverTurn, scrollTop) {
+  const leaf = document.createElement("div");
+  leaf.className = "book-turn";
+  leaf.classList.toggle("reverse", backward);
+  leaf.classList.toggle("cover-turn", coverTurn);
+  leaf.inert = true;
+  leaf.setAttribute("aria-hidden", "true");
+  leaf.style.setProperty("--leaf-width", `${rightPage.clientWidth}px`);
+
+  // The outer part bends at a second hinge. Each part renders both faces.
+  for (const part of ["spine", "edge"]) {
+    const segment = document.createElement("div");
+    segment.className = `book-turn-part book-turn-${part}`;
+    const front = document.createElement("div");
+    front.className = "book-turn-face book-turn-front";
+    front.append(copyTurningPage(page, scrollTop));
+
+    const back = document.createElement("div");
+    back.className = "book-turn-face book-turn-back";
+    const verso = document.createElement("article");
+    verso.className = "book-turn-verso";
+    back.append(verso);
+
+    segment.append(front, back);
+    leaf.append(segment);
+  }
+  return leaf;
+}
+
 function loadPage(index) {
   if (!contents.has(index)) {
     const loading = fetch(pages[index].file).then(async (response) => {
@@ -47,7 +100,12 @@ function updateControl(link, index, arrow) {
 
 async function showPage(index, { push = false, focus = true, animate = true } = {}) {
   const request = ++navigation;
-  if (index === pageIndex) return;
+  activeTurn?.remove();
+  activeTurn = undefined;
+  if (index === pageIndex) {
+    stage.classList.toggle("book-open", pageIndex > 0);
+    return;
+  }
   let paper;
 
   try {
@@ -57,14 +115,16 @@ async function showPage(index, { push = false, focus = true, animate = true } = 
     return;
   }
   if (request !== navigation) return;
-  activeTurn?.skipTransition();
 
   const backward = index < pageIndex;
   const coverTurn = index === 0 || pageIndex === 0;
   const render = () => {
     if (request !== navigation) return;
     pageIndex = index;
-    stage.replaceChildren(paper);
+    rightPage.replaceChildren(paper);
+    rightPage.scrollTop = 0;
+    leftPage.hidden = index === 0;
+    stage.classList.toggle("book-open", index > 0);
     controls.hidden = index === 0;
     updateControl(previous, index - 1, "←");
     updateControl(next, index + 1, "→");
@@ -80,39 +140,36 @@ async function showPage(index, { push = false, focus = true, animate = true } = 
       url.hash = pages[index].slug;
       history.pushState(null, "", url);
     }
-    if (focus) {
-      const heading = paper.querySelector("h1");
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
   };
 
-  if (!animate || reducedMotion.matches) {
+  const focusHeading = () => {
+    if (!focus || request !== navigation) return;
+    const heading = paper.querySelector("h1");
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  if (!animate || reducedMotion.matches || !stage.getAnimations) {
     render();
-  } else if (document.startViewTransition) {
-    document.documentElement.classList.toggle("book-backward", backward);
-    document.documentElement.classList.toggle("book-cover-turn", coverTurn);
-    activeTurn = document.startViewTransition(render);
-    activeTurn.ready.catch(() => {});
-  } else {
-    render();
-    stage.animate?.(
-      [
-        {
-          transformOrigin: "left center",
-          transform: `perspective(1450px) rotateY(${backward ? -52 : 52}deg) rotateX(4deg) translateZ(-20px)`,
-          filter: "brightness(0.76)",
-        },
-        {
-          transformOrigin: "left center",
-          transform: "perspective(1450px) rotateY(0deg) rotateX(0deg) translateZ(0)",
-          filter: "brightness(1)",
-        },
-      ],
-      { duration: coverTurn ? 720 : 560, easing: "ease-out" },
-    );
+    focusHeading();
+    return;
   }
+
+  const movingPage = backward ? paper : rightPage.firstElementChild;
+  const leaf = createTurningLeaf(movingPage, backward, coverTurn, backward ? 0 : rightPage.scrollTop);
+  if (!backward) render();
+  if (index === 0) stage.classList.remove("book-open");
+
+  activeTurn = leaf;
+  stage.append(leaf);
+  await Promise.allSettled(leaf.getAnimations({ subtree: true }).map((animation) => animation.finished));
+
+  if (request !== navigation) return;
+  if (backward) render();
+  leaf.remove();
+  activeTurn = undefined;
+  focusHeading();
 }
 
 function showPageFromHash(animate) {
