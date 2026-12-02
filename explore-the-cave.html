@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore the Cave | Logs of Lawrence</title>
+  <link rel="stylesheet" href="styles.css?v=team-builds">
+  <link rel="stylesheet" href="cave.css">
+  <script src="cave.js" defer></script>
+</head>
+<body class="cave-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="site-title"><a href="index.html">Logs of Lawrence</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="team-reading.html">Team Reading</a></li>
+        <li><a href="explore-the-cave.html" aria-current="page" data-standalone>Explore the Cave</a></li>
+        <li><a href="team.html">Team Lawrence</a></li>
+        <li><a href="team-builds.html">Team Builds</a></li>
+        <li><a href="artwork.html">Artwork</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="sources.html">Sources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="cave-main">
+    <header class="cave-hero">
+      <h1>Explore the Cave</h1>
+      <p>Follow Plato’s prisoner from the shadow wall into daylight.</p>
+    </header>
+
+    <div class="cave-progress" hidden>
+      <p id="cave-progress-label" role="status">Stage 1 of 4</p>
+      <progress id="cave-progress" max="4" value="1" aria-labelledby="cave-progress-label"></progress>
+    </div>
+
+    <section class="cave-stage" aria-labelledby="cave-shadows">
+      <figure class="cave-scene">
+        <img src="images/cave-shadows.webp" alt="Prisoners watch oversized shadows on the wall of a dim cave." width="1080" height="720">
+      </figure>
+      <div class="cave-stage-copy">
+        <h2 id="cave-shadows" tabindex="-1">The Shadows</h2>
+        <p>Sit with the prisoners. The shadows are the only part of the world they have ever seen.</p>
+        <details class="cave-explanation">
+          <summary>Reveal explanation</summary>
+          <p>For the prisoners, the shadows seem to be things in their own right. Their eyes register real patterns of light and dark, but the prisoners mistake those patterns for the whole of reality. Plato asks us to distinguish what we perceive from what we conclude about it.</p>
+        </details>
+        <h3>Reflection question</h3>
+        <p class="cave-question">Can you trust everything you perceive?</p>
+      </div>
+    </section>
+
+    <section class="cave-stage" aria-labelledby="cave-discovery">
+      <figure class="cave-scene">
+        <img src="images/cave-discovery.webp" alt="A prisoner turns toward a fire and the figures that cast the shadows." width="1080" height="720">
+      </figure>
+      <div class="cave-stage-copy">
+        <h2 id="cave-discovery" tabindex="-1">The Discovery</h2>
+        <p>Turn around. A fire and objects carried behind a low wall are casting the shadows.</p>
+        <details class="cave-explanation">
+          <summary>Reveal explanation</summary>
+          <p>The prisoner can now explain where the shadows come from. For Plato, learning involves turning attention toward the causes of what we see. The discovery also makes the prisoner aware of a previous assumption: that the shadows had no source beyond the wall.</p>
+        </details>
+        <h3>Reflection question</h3>
+        <p class="cave-question">What happens when your beliefs are challenged?</p>
+      </div>
+    </section>
+
+    <section class="cave-stage" aria-labelledby="cave-escape">
+      <figure class="cave-scene">
+        <img src="images/cave-escape.webp" alt="A freed prisoner shields their eyes while climbing toward the mouth of the cave." width="1080" height="720">
+      </figure>
+      <div class="cave-stage-copy">
+        <h2 id="cave-escape" tabindex="-1">The Escape</h2>
+        <p>Follow the prisoner up the rocky passage. At first, the daylight is painful and makes it harder to see.</p>
+        <details class="cave-explanation">
+          <summary>Reveal explanation</summary>
+          <p>The prisoner’s eyes need time to adjust. Outside, reflections are easier to look at before the prisoner can see the things they reflect. Plato presents education as a gradual reorientation that can make familiar beliefs feel less secure before new understanding takes hold.</p>
+        </details>
+        <h3>Reflection question</h3>
+        <p class="cave-question">Is discovering the truth always comfortable?</p>
+      </div>
+    </section>
+
+    <section class="cave-stage" aria-labelledby="cave-sun">
+      <figure class="cave-scene">
+        <img src="images/cave-sun.webp" alt="The freed prisoner looks out over a sunlit valley and a reflective pool." width="1080" height="720">
+      </figure>
+      <div class="cave-stage-copy">
+        <h2 id="cave-sun" tabindex="-1">The Sun</h2>
+        <p>Step into the open. The prisoner eventually looks toward the sun and sees how it makes the landscape visible.</p>
+        <details class="cave-explanation">
+          <summary>Reveal explanation</summary>
+          <p>In the Republic, the sun stands for the Good. Just as sunlight allows our eyes to see, Plato uses the Good to explain how things can be known and how the mind can understand them. The journey also makes the prisoner conscious of how each earlier way of seeing shaped what seemed real.</p>
+        </details>
+        <h3>Reflection question</h3>
+        <p class="cave-question">Can you ever fully understand reality?</p>
+      </div>
+    </section>
+
+    <section class="cave-final" aria-labelledby="cave-reflection-heading">
+      <h2 id="cave-reflection-heading" tabindex="-1">Final reflection</h2>
+      <p class="cave-question">What does the cave represent in your own life?</p>
+      <p>Think of a belief you once took for granted. What helped you see it differently, and what questions are still open?</p>
+      <p>Plato’s prisoner first makes sense of appearances, then learns what causes them. That shift connects perception to knowledge. Looking back at the shadows also makes the prisoner aware of how their own point of view shaped what they believed, a form of reflexive consciousness.</p>
+      <p><a href="team-reading.html#reading-plato">Read the Plato summary on Team Reading</a></p>
+    </section>
+
+    <nav class="cave-actions" aria-label="Cave journey" hidden>
+      <button type="button" id="cave-back">Back</button>
+      <button type="button" id="cave-next">Next</button>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by our group with help from an AI agent.</p>
+  </footer>
+</body>
+</html>

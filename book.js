@@ -4,7 +4,8 @@ const controls = document.querySelector(".book-controls");
 const previous = document.querySelector("#book-previous");
 const next = document.querySelector("#book-next");
 const headerLinks = [...document.querySelectorAll(".book-header nav a")];
-const pages = headerLinks.map((link, index) => ({
+const bookLinks = headerLinks.filter((link) => !link.hasAttribute("data-standalone"));
+const pages = bookLinks.map((link, index) => ({
   title: index === 0 ? "Cover" : link.textContent.trim(),
   file: link.getAttribute("href"),
   slug: index === 0 ? "" : link.getAttribute("href").replace(".html", ""),
@@ -128,7 +129,7 @@ async function showPage(index, { push = false, focus = true, animate = true } = 
     updateControl(previous, index - 1, "←");
     updateControl(next, index + 1, "→");
 
-    headerLinks.forEach((link, position) => {
+    bookLinks.forEach((link, position) => {
       if (position === index) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
@@ -178,7 +179,7 @@ function showPageFromHash(animate) {
   if (index >= 0) showPage(index, { focus: animate, animate });
 }
 
-for (const link of [...headerLinks, document.querySelector(".site-title a"),
+for (const link of [...bookLinks, document.querySelector(".site-title a"),
   cover.querySelector(".cover-link"), previous, next]) {
   link.addEventListener("click", (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

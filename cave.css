@@ -1,0 +1,198 @@
+.cave-page {
+  --cave-ink: #f6e5c8;
+  --cave-gold: #ecc189;
+  background: #19120f;
+  color: var(--cave-ink);
+  font-family: Georgia, serif;
+}
+
+.cave-page :where(a) {
+  color: var(--cave-gold);
+}
+
+.cave-page :focus-visible {
+  outline: 2px solid var(--cave-gold);
+  outline-offset: 4px;
+}
+
+.cave-page .site-header,
+.cave-main {
+  max-width: 76rem;
+}
+
+.cave-page .site-header {
+  font-family: "Courier New", monospace;
+}
+
+.cave-page nav [aria-current="page"] {
+  color: var(--cave-gold);
+}
+
+.cave-page .skip-link {
+  z-index: 2;
+  color: #382318;
+}
+
+.cave-main {
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.cave-main [hidden] {
+  display: none;
+}
+
+.cave-hero {
+  display: grid;
+  align-content: end;
+  min-height: clamp(14rem, 32vw, 24rem);
+  padding: clamp(1.15rem, 4vw, 3rem);
+  background: linear-gradient(0deg, #16100ef7 0%, #1a110e48 68%),
+    url("images/cave-shadows.webp") center 39% / cover #3a2419;
+  border: 1px solid #886143;
+}
+
+.cave-hero h1 {
+  margin: 0;
+  color: var(--cave-ink);
+  font-size: clamp(2.55rem, 7vw, 5.5rem);
+}
+
+.cave-hero p {
+  max-width: 36ch;
+  margin: 0.5rem 0 0;
+}
+
+.cave-progress {
+  margin: 1.25rem 0;
+}
+
+.cave-progress p {
+  margin: 0 0 0.2rem;
+  color: var(--cave-gold);
+  font-size: 0.96rem;
+}
+
+.cave-progress progress {
+  display: block;
+  width: 100%;
+  height: 0.55rem;
+  appearance: none;
+  background: #533529;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.cave-progress progress::-webkit-progress-bar { background: #533529; }
+.cave-progress progress::-webkit-progress-value { background: var(--cave-gold); }
+.cave-progress progress::-moz-progress-bar { background: var(--cave-gold); }
+
+.cave-stage,
+.cave-final {
+  margin-block-start: 1rem;
+  scroll-margin-block-start: 1rem;
+  border: 1px solid #886143;
+  background: #261a14;
+}
+
+.cave-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.cave-scene {
+  min-width: 0;
+  margin: 0;
+}
+
+.cave-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  box-shadow: none;
+}
+
+.cave-stage-copy,
+.cave-final {
+  padding: clamp(1.15rem, 3.25vw, 2.4rem);
+}
+
+.cave-main h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.15;
+  color: var(--cave-gold);
+}
+
+.cave-main h3 {
+  margin: 1.3rem 0 0;
+  color: var(--cave-gold);
+  font-size: 1.05em;
+}
+
+.cave-explanation {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #a37950;
+}
+
+.cave-explanation summary {
+  cursor: pointer;
+  color: var(--cave-gold);
+}
+
+.cave-explanation p {
+  margin: 0.6rem 0 0;
+}
+
+.cave-question {
+  margin-top: 0.3rem;
+  font-size: 1.16em;
+  font-style: italic;
+}
+
+.cave-final p {
+  max-width: 68ch;
+}
+
+.cave-final .cave-question {
+  margin-top: 1rem;
+}
+
+.cave-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.cave-actions button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--cave-gold);
+  background: transparent;
+  color: var(--cave-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+#cave-next {
+  margin-left: auto;
+  background: var(--cave-gold);
+  color: #21150e;
+}
+
+.cave-actions button:hover {
+  box-shadow: inset 0 0 0 2px #ac7748;
+}
+
+.cave-page .site-footer {
+  color: var(--cave-ink);
+}
+
+@media (max-width: 44rem) {
+  .cave-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
