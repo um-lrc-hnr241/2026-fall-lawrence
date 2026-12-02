@@ -3,21 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logs of Lawrence</title>
+  <title>Explore the Cave | Logs of Lawrence</title>
   <link rel="stylesheet" href="styles.css?v=team-builds">
-  <link rel="stylesheet" href="book.css?v=reading">
-  <script src="book.js?v=cave" defer></script>
+  <link rel="stylesheet" href="cave.css?v=builds">
+  <script src="cave.js?v=builds" defer></script>
 </head>
-<body class="home-page">
+<body class="cave-page">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header book-header">
+  <header class="site-header">
     <p class="site-title"><a href="index.html">Logs of Lawrence</a></p>
     <nav aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="team-reading.html">Team Reading</a></li>
-        <li><a href="explore-the-cave.html" data-standalone>Explore the Cave</a></li>
         <li><a href="team.html">Team Lawrence</a></li>
         <li><a href="team-builds.html">Team Builds</a></li>
         <li><a href="artwork.html">Artwork</a></li>
@@ -27,33 +26,169 @@
     </nav>
   </header>
 
-  <main id="main" class="book-main">
-    <div class="book-stage" id="book-page" tabindex="-1">
-      <article class="book-cover">
-        <a class="cover-link" href="team-reading.html">
-          <h1>Logs of Lawrence</h1>
-          <p class="cover-tagline">Existing between the cave inside and the desert outside</p>
-          <div class="cover-art" aria-hidden="true">
-            <div class="weed-trail" hidden>
-              <div class="weed-travel">
-                <div class="weed-hop">
-                  <canvas class="weed-spin" width="180" height="180"></canvas>
-                </div>
-              </div>
-            </div>
-          </div>
-          <span class="cover-action">Open the book <span aria-hidden="true">→</span></span>
-        </a>
-        <button class="weed-toggle" type="button" hidden>Pause tumbleweed</button>
-      </article>
+  <main id="main" class="cave-main">
+    <header class="cave-hero">
+      <h1>Explore the Cave</h1>
+      <p>Follow Plato’s prisoner into daylight and discover Team Lawrence’s builds along the way.</p>
+    </header>
+
+    <div class="cave-tools" hidden>
+      <details class="cave-area-picker">
+        <summary>Explore areas</summary>
+        <ul>
+          <li><button type="button" data-area="0">Shadow Wall</button></li>
+          <li><button type="button" data-area="1">Fire and Objects</button></li>
+          <li><button type="button" data-area="2">Cave Passage</button></li>
+          <li><button type="button" data-area="3">Outside World</button></li>
+        </ul>
+      </details>
+      <button type="button" id="cave-light" aria-pressed="true">Spotlight</button>
+      <button type="button" id="cave-audio" aria-pressed="false">Ambient sound</button>
+      <span id="cave-audio-status" role="status"></span>
     </div>
 
-    <nav class="book-controls" aria-label="Turn pages" hidden>
-      <a id="book-previous" href="index.html"></a>
-      <a id="book-next" href="artwork.html"></a>
+    <div class="cave-progress" hidden>
+      <p id="cave-progress-label" role="status">Stage 1 of 4</p>
+      <progress id="cave-progress" max="4" value="1" aria-labelledby="cave-progress-label"></progress>
+    </div>
+
+    <section class="cave-stage" aria-labelledby="cave-shadows">
+      <figure class="cave-scene">
+        <img src="images/cave-shadows.webp" alt="Prisoners watch oversized shadows on the wall of a dim cave." width="1080" height="720">
+        <div class="cave-wall-objects" hidden>
+          <span class="cave-flame" aria-hidden="true"></span>
+          <div class="cave-build-labels" role="group" aria-label="Build 1 by team member">
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Ada Gong" data-build="1">Ada Gong</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Mia Cheng" data-build="1" data-build-path="builds/mia-cheng/build-1.pdf">Mia Cheng</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Kennedie Crawford" data-build="1">Kennedie Crawford</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Wilder Pritham" data-build="1">Wilder Pritham</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Morgan Duff" data-build="1" data-build-path="builds/morgan-duff/build-1.pdf">Morgan Duff</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Emma Banaie" data-build="1" data-build-path="builds/emma-banaie/build-1.pdf">Emma Banaie</button>
+          </div>
+        </div>
+      </figure>
+      <div class="cave-stage-copy">
+        <h2 id="cave-shadows" tabindex="-1">The Shadows</h2>
+        <p class="cave-build-hint" hidden>Select a team member’s shadow to read Build 1.</p>
+        <p>Sit with the prisoners. The shadows are the only part of the world they have ever seen.</p>
+        <details class="cave-explanation">
+          <summary>Reveal explanation</summary>
+          <p>For the prisoners, the shadows seem to be things in their own right. Their eyes register real patterns of light and dark, but the prisoners mistake those patterns for the whole of reality. Plato asks us to distinguish what we perceive from what we conclude about it.</p>
+        </details>
+        <h3>Reflection question</h3>
+        <p class="cave-question">Can you trust everything you perceive?</p>
+      </div>
+    </section>
+
+    <section class="cave-stage" aria-labelledby="cave-discovery">
+      <figure class="cave-scene">
+        <img src="images/cave-discovery.webp" alt="A prisoner turns toward a fire and the figures that cast the shadows." width="1080" height="720">
+        <div class="cave-wall-objects" hidden>
+          <span class="cave-flame" aria-hidden="true"></span>
+          <div class="cave-build-labels" role="group" aria-label="Build 3 by team member">
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Ada Gong" data-build="3">Ada Gong</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Mia Cheng" data-build="3" data-build-path="builds/mia-cheng/build-3.pdf">Mia Cheng</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Kennedie Crawford" data-build="3">Kennedie Crawford</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Wilder Pritham" data-build="3">Wilder Pritham</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Morgan Duff" data-build="3" data-build-path="builds/morgan-duff/build-3.pdf">Morgan Duff</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Emma Banaie" data-build="3" data-build-path="builds/emma-banaie/build-3.pdf">Emma Banaie</button>
+          </div>
+        </div>
+      </figure>
+      <div class="cave-stage-copy">
+        <h2 id="cave-discovery" tabindex="-1">The Discovery</h2>
+        <p class="cave-build-hint" hidden>Select a team member’s shadow to read Build 3.</p>
+        <p>Turn around. A fire and objects carried behind a low wall are casting the shadows.</p>
+        <details class="cave-explanation">
+          <summary>Reveal explanation</summary>
+          <p>The prisoner can now explain where the shadows come from. For Plato, learning involves turning attention toward the causes of what we see. The discovery also makes the prisoner aware of a previous assumption: that the shadows had no source beyond the wall.</p>
+        </details>
+        <h3>Reflection question</h3>
+        <p class="cave-question">What happens when your beliefs are challenged?</p>
+      </div>
+    </section>
+
+    <section class="cave-stage" aria-labelledby="cave-escape">
+      <figure class="cave-scene">
+        <img src="images/cave-escape.webp" alt="A freed prisoner shields their eyes while climbing toward the mouth of the cave." width="1080" height="720">
+        <div class="cave-wall-objects" hidden>
+          <div class="cave-build-labels" role="group" aria-label="Build 4 by team member">
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Ada Gong" data-build="4">Ada Gong</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Mia Cheng" data-build="4" data-build-path="builds/mia-cheng/build-4.pdf">Mia Cheng</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Kennedie Crawford" data-build="4">Kennedie Crawford</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Wilder Pritham" data-build="4">Wilder Pritham</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Morgan Duff" data-build="4" data-build-path="builds/morgan-duff/build-4.pdf">Morgan Duff</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Emma Banaie" data-build="4" data-build-path="builds/emma-banaie/build-4.pdf">Emma Banaie</button>
+          </div>
+        </div>
+      </figure>
+      <div class="cave-stage-copy">
+        <h2 id="cave-escape" tabindex="-1">The Escape</h2>
+        <p class="cave-build-hint" hidden>Select a team member’s shadow to read Build 4.</p>
+        <p>Follow the prisoner up the rocky passage. At first, the daylight is painful and makes it harder to see.</p>
+        <details class="cave-explanation">
+          <summary>Reveal explanation</summary>
+          <p>The prisoner’s eyes need time to adjust. Outside, reflections are easier to look at before the prisoner can see the things they reflect. Plato presents education as a gradual reorientation that can make familiar beliefs feel less secure before new understanding takes hold.</p>
+        </details>
+        <h3>Reflection question</h3>
+        <p class="cave-question">Is discovering the truth always comfortable?</p>
+      </div>
+    </section>
+
+    <section class="cave-stage" aria-labelledby="cave-sun">
+      <figure class="cave-scene">
+        <img src="images/cave-sun.webp" alt="The freed prisoner looks out over a sunlit valley and a reflective pool." width="1080" height="720">
+        <div class="cave-wall-objects" hidden>
+          <div class="cave-build-labels" role="group" aria-label="Build 5 by team member">
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Ada Gong" data-build="5">Ada Gong</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Mia Cheng" data-build="5" data-build-path="builds/mia-cheng/build-5.pdf">Mia Cheng</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Kennedie Crawford" data-build="5">Kennedie Crawford</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Wilder Pritham" data-build="5">Wilder Pritham</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Morgan Duff" data-build="5" data-build-path="builds/morgan-duff/build-5.pdf">Morgan Duff</button>
+            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Emma Banaie" data-build="5" data-build-path="builds/emma-banaie/build-5.pdf">Emma Banaie</button>
+          </div>
+        </div>
+      </figure>
+      <div class="cave-stage-copy">
+        <h2 id="cave-sun" tabindex="-1">The Sun</h2>
+        <p class="cave-build-hint" hidden>Select a team member’s shadow to read Build 5.</p>
+        <p>Step into the open. The prisoner eventually looks toward the sun and sees how it makes the landscape visible.</p>
+        <details class="cave-explanation">
+          <summary>Reveal explanation</summary>
+          <p>In the Republic, the sun stands for the Good. Just as sunlight allows our eyes to see, Plato uses the Good to explain how things can be known and how the mind can understand them. The journey also makes the prisoner conscious of how each earlier way of seeing shaped what seemed real.</p>
+        </details>
+        <h3>Reflection question</h3>
+        <p class="cave-question">Can you ever fully understand reality?</p>
+      </div>
+    </section>
+
+    <section class="cave-final" aria-labelledby="cave-reflection-heading">
+      <h2 id="cave-reflection-heading" tabindex="-1">Final reflection</h2>
+      <p class="cave-question">What does the cave represent in your own life?</p>
+      <p>Think of a belief you once took for granted. What helped you see it differently, and what questions are still open?</p>
+      <p>Plato’s prisoner first makes sense of appearances, then learns what causes them. That shift connects perception to knowledge. Looking back at the shadows also makes the prisoner aware of how their own point of view shaped what they believed, a form of reflexive consciousness.</p>
+      <p><a href="team-reading.html#reading-plato">Read the Plato summary on Team Reading</a></p>
+    </section>
+
+    <nav class="cave-actions" aria-label="Cave journey" hidden>
+      <button type="button" id="cave-back">Back</button>
+      <button type="button" id="cave-next">Next</button>
     </nav>
   </main>
-  <footer class="site-footer book-footer">
+
+  <dialog class="cave-build-reader" aria-labelledby="cave-build-title">
+    <header class="cave-reader-header">
+      <h2 id="cave-build-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </header>
+    <div class="cave-reader-body">
+      <p id="cave-build-status" role="status"></p>
+      <p id="cave-build-source" hidden><a id="cave-build-pdf" target="_blank" rel="noopener">Open original PDF <span aria-hidden="true">↗</span></a></p>
+      <div id="cave-build-text"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
     <p>Built by our group with help from an AI agent.</p>
   </footer>
 </body>

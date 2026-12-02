@@ -11,13 +11,14 @@ const scenes = [...document.querySelectorAll(".cave-scene")];
 const light = document.querySelector("#cave-light");
 const sound = document.querySelector("#cave-audio");
 const audioStatus = document.querySelector("#cave-audio-status");
-const reveal = document.querySelector("#cave-object-reveal");
-const shadows = [...document.querySelectorAll("[data-object]")];
-const discoveries = {
-  vessel: "A clay vessel casts this shadow. The firelight projects the outline of its body and handles onto the wall.",
-  horse: "A carved horse casts this shadow. As someone carries it past the fire, its outline moves across the wall.",
-  bull: "A carved bull casts this shadow. Its horns look much larger on the wall when the carving moves closer to the fire.",
-};
+const shadows = [...document.querySelectorAll(".cave-shadow")];
+const reader = document.querySelector(".cave-build-reader");
+const readerTitle = document.querySelector("#cave-build-title");
+const readerStatus = document.querySelector("#cave-build-status");
+const readerSource = document.querySelector("#cave-build-source");
+const readerPDF = document.querySelector("#cave-build-pdf");
+const readerText = document.querySelector("#cave-build-text");
+let buildRequest;
 let spotlight = true;
 let ambience;
 let position = 0;
@@ -50,8 +51,6 @@ function showStage(index, moveFocus = false) {
 back.addEventListener("click", () => showStage(position - 1, true));
 next.addEventListener("click", () => {
   if (position === stageCount) {
-    reveal.textContent = "";
-    shadows.forEach((shadow) => shadow.setAttribute("aria-pressed", "false"));
     for (const explanation of document.querySelectorAll(".cave-explanation")) explanation.open = false;
     showStage(0, true);
   } else {
@@ -86,18 +85,51 @@ for (const area of areas) {
   });
 }
 
+async function openBuild(shadow) {
+  const { member, build, buildPath } = shadow.dataset;
+  readerTitle.textContent = `${member} · Build ${build}`;
+  readerText.replaceChildren();
+  readerStatus.textContent = buildPath ? "Loading build text…" : "This build hasn’t been posted yet.";
+  readerSource.hidden = !buildPath;
+  if (buildPath) readerPDF.href = buildPath;
+  reader.showModal();
+  reader.querySelector(".cave-reader-body").scrollTop = 0;
+  if (!buildPath) return;
+
+  const request = new AbortController();
+  buildRequest = request;
+  try {
+    const response = await fetch(buildPath.replace(/\.pdf$/, ".txt"), { signal: request.signal });
+    if (!response.ok) throw new Error("Build text unavailable");
+    const text = await response.text();
+    if (request.signal.aborted) return;
+
+    const paragraphs = text.trim().split(/\n\s*\n/);
+    readerText.replaceChildren(...paragraphs.map((paragraph) => {
+      const element = document.createElement("p");
+      element.textContent = paragraph;
+      return element;
+    }));
+    readerStatus.textContent = "";
+  } catch {
+    if (!request.signal.aborted) readerStatus.textContent = "The text couldn’t load. Open the original PDF to read this build.";
+  }
+}
+
+reader.addEventListener("close", () => {
+  if (!reader.open) buildRequest?.abort();
+});
+
 for (const shadow of shadows) {
   shadow.addEventListener("focus", () => {
     if (!spotlight) return;
-    const scene = scenes[0].getBoundingClientRect();
+    const scene = shadow.closest(".cave-scene");
+    const frame = scene.getBoundingClientRect();
     const item = shadow.getBoundingClientRect();
-    aimSpotlight(scenes[0], 100 * (item.left + item.width / 2 - scene.left) / scene.width,
-      100 * (item.top + item.height / 2 - scene.top) / scene.height);
+    aimSpotlight(scene, 100 * (item.left + item.width / 2 - frame.left) / frame.width,
+      100 * (item.top + item.height / 2 - frame.top) / frame.height);
   });
-  shadow.addEventListener("click", () => {
-    shadows.forEach((button) => button.setAttribute("aria-pressed", String(button === shadow)));
-    reveal.textContent = discoveries[shadow.dataset.object];
-  });
+  shadow.addEventListener("click", () => openBuild(shadow));
 }
 
 function createAmbience() {
@@ -158,8 +190,9 @@ sound.addEventListener("click", async () => {
 
 document.body.classList.add("cave-active");
 document.querySelector(".cave-tools").hidden = false;
-document.querySelector(".cave-wall-objects").hidden = false;
-document.querySelector(".cave-wall-hint").hidden = false;
+for (const control of document.querySelectorAll(".cave-wall-objects, .cave-build-hint")) {
+  control.hidden = false;
+}
 journeyProgress.hidden = false;
 document.querySelector(".cave-actions").hidden = false;
 showStage(0);
