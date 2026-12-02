@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Explore the Cave | Logs of Lawrence</title>
   <link rel="stylesheet" href="styles.css?v=team-builds">
-  <link rel="stylesheet" href="cave.css">
-  <script src="cave.js" defer></script>
+  <link rel="stylesheet" href="cave.css?v=lantern">
+  <script src="cave.js?v=lantern" defer></script>
 </head>
 <body class="cave-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -33,6 +33,21 @@
       <p>Follow Plato’s prisoner from the shadow wall into daylight.</p>
     </header>
 
+    <div class="cave-tools" hidden>
+      <details class="cave-area-picker">
+        <summary>Explore areas</summary>
+        <ul>
+          <li><button type="button" data-area="0">Shadow Wall</button></li>
+          <li><button type="button" data-area="1">Fire and Objects</button></li>
+          <li><button type="button" data-area="2">Cave Passage</button></li>
+          <li><button type="button" data-area="3">Outside World</button></li>
+        </ul>
+      </details>
+      <button type="button" id="cave-light" aria-pressed="true">Spotlight</button>
+      <button type="button" id="cave-audio" aria-pressed="false">Ambient sound</button>
+      <span id="cave-audio-status" role="status"></span>
+    </div>
+
     <div class="cave-progress" hidden>
       <p id="cave-progress-label" role="status">Stage 1 of 4</p>
       <progress id="cave-progress" max="4" value="1" aria-labelledby="cave-progress-label"></progress>
@@ -41,10 +56,24 @@
     <section class="cave-stage" aria-labelledby="cave-shadows">
       <figure class="cave-scene">
         <img src="images/cave-shadows.webp" alt="Prisoners watch oversized shadows on the wall of a dim cave." width="1080" height="720">
+        <div class="cave-wall-objects" hidden>
+          <span class="cave-flame" aria-hidden="true"></span>
+          <button class="cave-shadow shadow-vessel" type="button" aria-label="Inspect the first shadow" aria-controls="cave-object-reveal" aria-pressed="false" data-object="vessel">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M39 8h22v9l-5 7v8c12 0 16 7 20 16 13-10 7-26-4-20l-3-6c24-12 34 19 12 34-1 17-13 29-24 33v5H43v-5C32 85 20 73 19 56-3 41 7 10 31 22l-3 6c-11-6-17 10-4 20 4-9 8-16 20-16v-8l-5-7z"/></svg>
+          </button>
+          <button class="cave-shadow shadow-horse" type="button" aria-label="Inspect the second shadow" aria-controls="cave-object-reveal" aria-pressed="false" data-object="horse">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 42c7-2 10 6 16 7L38 43l21 2 8-23 11-7 2-10 6 13 10 10-4 9-11-3-8 31-8 7 8 21h-8L52 72l-9 1-4 20h-8l2-29-8-7-6 4-3 24H9l3-31z"/></svg>
+          </button>
+          <button class="cave-shadow shadow-bull" type="button" aria-label="Inspect the third shadow" aria-controls="cave-object-reveal" aria-pressed="false" data-object="bull">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M3 46l12-12 13 10 18-5 25 3 9-11 5 6c5-6 7-10 7-16 8 10 7 18 1 21l5 8-4 14-14-2-4 11 1 17h-9l-4-20-14 1-4 19h-8l1-20-12-6-6 26h-8l3-32-7-12z"/></svg>
+          </button>
+        </div>
       </figure>
       <div class="cave-stage-copy">
         <h2 id="cave-shadows" tabindex="-1">The Shadows</h2>
         <p>Sit with the prisoners. The shadows are the only part of the world they have ever seen.</p>
+        <p class="cave-wall-hint" hidden>Move your pointer across the wall, then select a moving shadow.</p>
+        <div id="cave-object-reveal" class="cave-object-reveal" role="status" aria-atomic="true"></div>
         <details class="cave-explanation">
           <summary>Reveal explanation</summary>
           <p>For the prisoners, the shadows seem to be things in their own right. Their eyes register real patterns of light and dark, but the prisoners mistake those patterns for the whole of reality. Plato asks us to distinguish what we perceive from what we conclude about it.</p>

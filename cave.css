@@ -196,3 +196,205 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Scene illumination advances independently of the readable controls and text. */
+.cave-page.cave-active {
+  --surroundings: #100e0d;
+  --light-dimmer: 0.87;
+  background-color: var(--surroundings);
+  transition: background-color 1.3s ease;
+}
+
+.cave-active[data-light="1"] {
+  --surroundings: #2e1d15;
+  --light-dimmer: 0.51;
+}
+
+.cave-active[data-light="2"] {
+  --surroundings: #694728;
+  --light-dimmer: 0.26;
+}
+
+.cave-active[data-light="3"],
+.cave-active[data-light="4"] {
+  --surroundings: #a97841;
+  --light-dimmer: 0;
+}
+
+.cave-active .cave-hero {
+  min-height: clamp(9rem, 17vw, 15rem);
+  position: relative;
+  isolation: isolate;
+}
+
+.cave-active .cave-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #090706;
+  opacity: var(--light-dimmer);
+  transition: opacity 1.3s ease;
+}
+
+.cave-active .cave-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0f0b09;
+}
+
+.cave-active .cave-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #070707;
+  opacity: var(--light-dimmer);
+  transition: opacity 1.3s ease;
+}
+
+.cave-active .cave-scene.cave-spotlit::after {
+  background: radial-gradient(circle at var(--beam-x, 50%) var(--beam-y, 42%),
+    transparent 0 2rem, #130d0860 clamp(3rem, 8vw, 6.5rem),
+    #070707 clamp(6rem, 14vw, 10rem));
+}
+
+.cave-active .cave-stage:not([hidden]) .cave-scene img {
+  animation: cave-adjust 1.3s ease-out both;
+}
+
+@keyframes cave-adjust {
+  from { filter: brightness(0.28); }
+  to { filter: brightness(1); }
+}
+
+.cave-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.cave-tools button,
+.cave-area-picker summary {
+  min-height: 2.75rem;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid #a37950;
+  background: #241812;
+  color: var(--cave-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cave-tools button[aria-pressed="true"],
+.cave-tools button[aria-current="step"] {
+  background: var(--cave-gold);
+  color: #21150e;
+}
+
+.cave-area-picker ul {
+  margin: 0.4rem 0 0;
+  padding: 0.4rem;
+  background: #20150e;
+  border: 1px solid #a37950;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.cave-area-picker li button {
+  width: 100%;
+  text-align: left;
+}
+
+.cave-wall-objects {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cave-flame {
+  position: absolute;
+  bottom: 14%;
+  right: 13%;
+  width: clamp(0.8rem, 3.4vw, 2.4rem);
+  aspect-ratio: 0.72;
+  translate: 50% 0;
+  border-radius: 68% 32% 58% 42% / 74% 39% 61% 26%;
+  background: radial-gradient(ellipse at 50% 70%, #fff4c6 0 15%, #ffc563 32%, #e57829 66%, transparent 91%);
+  box-shadow: 0 0 2.6rem 0.8rem #ec7f3960;
+  transform-origin: center bottom;
+  opacity: 0.87;
+  animation: cave-flicker 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes cave-flicker {
+  0% { transform: skewX(-12deg) scale(0.82, 1.2); opacity: 0.66; }
+  48% { transform: skewX(9deg) scale(1.13, 0.84); }
+  100% { transform: skewX(-4deg) scale(0.93, 1.08); opacity: 0.95; }
+}
+
+.cave-shadow {
+  position: absolute;
+  top: var(--shadow-top);
+  left: var(--shadow-left);
+  width: clamp(3.4rem, 12%, 6rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px dashed #e9bd8375;
+  border-radius: 0.4rem;
+  background: #d38a403b;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: cave-shadow-drift var(--shadow-time) ease-in-out infinite alternate;
+}
+
+.cave-shadow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #100906;
+  filter: drop-shadow(0 0 0.3rem #c17a3aa3);
+}
+
+.cave-shadow:focus,
+.cave-shadow:hover,
+.cave-shadow[aria-pressed="true"] {
+  animation-play-state: paused;
+  border-color: var(--cave-gold);
+  background: #b9844ab7;
+}
+
+.shadow-vessel { --shadow-top: 18%; --shadow-left: 17%; --shadow-time: 3.4s; }
+.shadow-horse { --shadow-top: 12%; --shadow-left: 42%; --shadow-time: 4.8s; }
+.shadow-bull { --shadow-top: 20%; --shadow-left: 66%; --shadow-time: 3.9s; }
+
+@keyframes cave-shadow-drift {
+  from { transform: translate(-10%, 8%) rotate(-7deg) scale(0.88); }
+  to { transform: translate(13%, -5%) rotate(7deg) scale(1.1); }
+}
+
+.cave-object-reveal:not(:empty) {
+  padding: 0.65rem 0.8rem;
+  margin-block: 0.7rem;
+  border-left: 3px solid var(--cave-gold);
+  background: #392719;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cave-page.cave-active,
+  .cave-active .cave-hero::before,
+  .cave-active .cave-scene::after {
+    transition: none;
+  }
+
+  .cave-active .cave-stage:not([hidden]) .cave-scene img,
+  .cave-flame,
+  .cave-shadow {
+    animation: none;
+  }
+}
