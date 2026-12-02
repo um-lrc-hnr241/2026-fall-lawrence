@@ -60,6 +60,7 @@ async function showPage(index, { push = false, focus = true, animate = true } = 
   activeTurn?.skipTransition();
 
   const backward = index < pageIndex;
+  const coverTurn = index === 0 || pageIndex === 0;
   const render = () => {
     if (request !== navigation) return;
     pageIndex = index;
@@ -91,14 +92,25 @@ async function showPage(index, { push = false, focus = true, animate = true } = 
     render();
   } else if (document.startViewTransition) {
     document.documentElement.classList.toggle("book-backward", backward);
+    document.documentElement.classList.toggle("book-cover-turn", coverTurn);
     activeTurn = document.startViewTransition(render);
     activeTurn.ready.catch(() => {});
   } else {
     render();
     stage.animate?.(
-      [{ transform: `perspective(1450px) rotateY(${backward ? -85 : 85}deg)` },
-        { transform: "perspective(1450px) rotateY(0deg)" }],
-      { duration: 450, easing: "ease-out" },
+      [
+        {
+          transformOrigin: "left center",
+          transform: `perspective(1450px) rotateY(${backward ? -52 : 52}deg) rotateX(4deg) translateZ(-20px)`,
+          filter: "brightness(0.76)",
+        },
+        {
+          transformOrigin: "left center",
+          transform: "perspective(1450px) rotateY(0deg) rotateX(0deg) translateZ(0)",
+          filter: "brightness(1)",
+        },
+      ],
+      { duration: coverTurn ? 720 : 560, easing: "ease-out" },
     );
   }
 }
