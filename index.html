@@ -1,195 +1,319 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Explore the Cave | Logs of Lawrence</title>
-  <link rel="stylesheet" href="styles.css?v=team-builds">
-  <link rel="stylesheet" href="cave.css?v=builds">
-  <script src="cave.js?v=builds" defer></script>
+  <meta name="theme-color" content="#16110e">
+  <title>Logs of Lawrence</title>
+  <link rel="preload" as="image" href="images/world-inside.webp">
+  <link rel="stylesheet" href="world.css?v=1">
+  <script src="world.js?v=1" defer></script>
 </head>
-<body class="cave-page">
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header">
-    <p class="site-title"><a href="index.html">Logs of Lawrence</a></p>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="team-reading.html">Team Reading</a></li>
-        <li><a href="team.html">Team Lawrence</a></li>
-        <li><a href="team-builds.html">Team Builds</a></li>
-        <li><a href="artwork.html">Artwork</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="sources.html">Sources</a></li>
-      </ul>
-    </nav>
+<body class="world">
+  <a class="world-skip" href="#main">Skip to content</a>
+  <header class="world-header">
+    <span class="world-name">Logs of Lawrence</span>
+    <nav class="world-nav" aria-label="Environments"><ul>
+        <li><a href="#inside-the-cave" data-destination="inside-the-cave">Inside the Cave</a></li>
+        <li><a href="#toward-the-light" data-destination="toward-the-light">Toward the Light</a></li>
+        <li><a href="#beyond-the-cave" data-destination="beyond-the-cave">Beyond the Cave</a></li>
+      </ul></nav>
   </header>
+  <main id="main">
+    <section id="inside-the-cave" class="environment environment-inside" aria-labelledby="inside-title">
+      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
+      <div class="environment-content">
+        <div class="inside-set">
+          <div class="scene-copy">
+            <h1 id="inside-title" tabindex="-1">Logs of<br>Lawrence</h1>
+            <p>What if the shadows were all you knew?</p>
+          </div>
+          <ul class="wall-names" aria-label="Individual builds">
+            <li><a href="ada-gong.html" data-reader="member-ada-gong">Ada Gong</a></li>
+            <li><a href="mia-cheng.html" data-reader="member-mia-cheng">Mia Cheng</a></li>
+            <li><a href="kennedie-crawford.html" data-reader="member-kennedie-crawford">Kennedie Crawford</a></li>
+            <li><a href="wilder-pritham.html" data-reader="member-wilder-pritham">Wilder Pritham</a></li>
+            <li><a href="morgan-duff.html" data-reader="member-morgan-duff">Morgan Duff</a></li>
+            <li><a href="emma-banaie.html" data-reader="member-emma-banaie">Emma Banaie</a></li>
+          </ul>
+          <a class="trail trail-light" href="#toward-the-light">Follow the light <span aria-hidden="true">↗</span></a>
+        </div>
 
-  <main id="main" class="cave-main">
-    <header class="cave-hero">
-      <h1>Explore the Cave</h1>
-      <p>Follow Plato’s prisoner into daylight and discover Team Lawrence’s builds along the way.</p>
-    </header>
+        <section class="stone-shelf" aria-labelledby="reading-title">
+          <h2 id="reading-title">Team Readings</h2>
+          <div class="tablet-grid">
+            <a class="tablet" href="team-reading.html#reading-plato" data-reader="reading-plato">
+              <img src="images/cave-shadows.webp" alt="" width="480" height="320">
+              <span><strong>Plato</strong><small>Shadows, appearances, and what it takes to see differently.</small></span>
+            </a>
+            <a class="tablet" href="team-reading.html#reading-gita" data-reader="reading-gita">
+              <img src="images/reading-gita.webp" alt="" width="480" height="320">
+              <span><strong>The Bhagavad Gita</strong><small>Arjuna questions who acts and what it means to do one’s duty.</small></span>
+            </a>
+            <a class="tablet" href="team-reading.html#reading-montaigne" data-reader="reading-montaigne">
+              <img src="images/reading-montaigne.webp" alt="" width="480" height="320">
+              <span><strong>Michel de Montaigne</strong><small>A self-portrait of someone who changes from moment to moment.</small></span>
+            </a>
+            <a class="tablet" href="team-reading.html#reading-lucretius" data-reader="reading-lucretius">
+              <img src="images/reading-lucretius.webp" alt="" width="480" height="320">
+              <span><strong>Lucretius</strong><small>What memory and the material body make possible.</small></span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
 
-    <div class="cave-tools" hidden>
-      <details class="cave-area-picker">
-        <summary>Explore areas</summary>
-        <ul>
-          <li><button type="button" data-area="0">Shadow Wall</button></li>
-          <li><button type="button" data-area="1">Fire and Objects</button></li>
-          <li><button type="button" data-area="2">Cave Passage</button></li>
-          <li><button type="button" data-area="3">Outside World</button></li>
-        </ul>
-      </details>
-      <button type="button" id="cave-light" aria-pressed="true">Spotlight</button>
-      <button type="button" id="cave-audio" aria-pressed="false">Ambient sound</button>
-      <span id="cave-audio-status" role="status"></span>
+    <section id="toward-the-light" class="environment environment-passage" aria-labelledby="passage-title">
+      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
+      <div class="environment-content">
+        <div class="scene-copy">
+          <h2 id="passage-title" tabindex="-1">Toward the Light</h2>
+        </div>
+        <section class="outpost" aria-labelledby="outpost-title">
+          <div class="outpost-heading">
+            <h3 id="outpost-title">The Lawrence Outpost</h3>
+            <span>Individual Builds</span>
+          </div>
+          <div class="poster-grid">
+            <a class="poster" href="ada-gong.html" data-reader="member-ada-gong">
+              <strong>Ada Gong</strong>
+              <img src="images/portrait-ada.webp" alt="" width="220" height="156" loading="lazy">
+              <span>Explore builds <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="poster" href="mia-cheng.html" data-reader="member-mia-cheng">
+              <strong>Mia Cheng</strong>
+              <img src="images/portrait-mia.webp" alt="" width="220" height="156" loading="lazy">
+              <span>Explore builds <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="poster" href="kennedie-crawford.html" data-reader="member-kennedie-crawford">
+              <strong>Kennedie Crawford</strong>
+              <img src="images/portrait-kennedie.webp" alt="" width="220" height="156" loading="lazy">
+              <span>Explore builds <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="poster" href="wilder-pritham.html" data-reader="member-wilder-pritham">
+              <strong>Wilder Pritham</strong>
+              <img src="images/portrait-wilder.webp" alt="" width="220" height="156" loading="lazy">
+              <span>Explore builds <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="poster" href="morgan-duff.html" data-reader="member-morgan-duff">
+              <strong>Morgan Duff</strong>
+              <img src="images/portrait-morgan.webp" alt="" width="220" height="156" loading="lazy">
+              <span>Explore builds <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="poster" href="emma-banaie.html" data-reader="member-emma-banaie">
+              <strong>Emma Banaie</strong>
+              <img src="images/portrait-emma.webp" alt="" width="220" height="156" loading="lazy">
+              <span>Explore builds <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <div class="outpost-builds">
+            <a href="team-builds.html#team-introduction" data-reader="team-introduction">Team Introduction <small>Build 2</small></a>
+            <a href="builds/build-6.pdf" data-reader="team-conclusion">Team Conclusion <small>Build 6</small></a>
+          </div>
+        </section>
+        <a class="trail" href="#beyond-the-cave">Step outside <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section id="beyond-the-cave" class="environment environment-outside" aria-labelledby="outside-title">
+      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
+      <div class="environment-content">
+        <div class="scene-copy">
+          <h2 id="outside-title" tabindex="-1">Beyond the Cave</h2>
+          <p>Team Artwork</p>
+        </div>
+        <div class="gallery" aria-label="Team Artwork">
+          <a class="gallery-stand" href="images/Cave_image" data-reader="art-cave-image">
+            <span class="gallery-frame"><img src="images/art-thumb-cave-image.webp" alt="" width="360" height="244" loading="lazy"></span>
+            <strong>Cave image</strong>
+          </a>
+          <a class="gallery-stand" href="images/Dream" data-reader="art-dream">
+            <span class="gallery-frame"><img src="images/art-thumb-dream.webp" alt="" width="360" height="244" loading="lazy"></span>
+            <strong>Dream</strong>
+          </a>
+          <a class="gallery-stand" href="images/AI_pic-_Morgan" data-reader="art-morgan">
+            <span class="gallery-frame"><img src="images/art-thumb-morgan.webp" alt="" width="360" height="244" loading="lazy"></span>
+            <strong>Morgan Duff’s AI Image</strong>
+          </a>
+          <a class="gallery-stand" href="images/Emma_s_image_.png" data-reader="art-emma">
+            <span class="gallery-frame"><img src="images/art-thumb-emma.webp" alt="" width="360" height="244" loading="lazy"></span>
+            <strong>Emma Banaie’s illustration</strong>
+          </a>
+          <a class="gallery-stand" href="images/Wilder_illustration.jpg" data-reader="art-wilder">
+            <span class="gallery-frame"><img src="images/art-thumb-wilder.webp" alt="" width="360" height="244" loading="lazy"></span>
+            <strong>Wilder Pritham’s illustration</strong>
+          </a>
+        </div>
+        <div class="outside-actions">
+          <a class="trail" href="#inside-the-cave">Return to the cave <span aria-hidden="true">↖</span></a>
+          <a class="trail" href="team-reading.html#reading-plato" data-reader="reflection">Final reflection</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="world-reader" aria-labelledby="world-reader-title">
+    <div class="reader-bar">
+      <h2 id="world-reader-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
     </div>
+    <div id="world-reader-body" class="reader-body"></div>
+  </dialog>
 
-    <div class="cave-progress" hidden>
-      <p id="cave-progress-label" role="status">Stage 1 of 4</p>
-      <progress id="cave-progress" max="4" value="1" aria-labelledby="cave-progress-label"></progress>
-    </div>
+  <template id="reading-plato" data-title="Plato">
+    <img class="reader-illustration" src="images/cave-shadows.webp" alt="">
+      <p>In the <em>Republic</em>, prisoners in a cave take shadows for reality because the shadows are all they have known. A freed prisoner gradually learns to see what casts the shadows and eventually understands the sun as the source of the light that makes sight possible. In the <em>Phaedo</em>, Socrates faces death by examining what he fears and what he takes himself to be. Together, the readings show how reflection can change both what a person believes and how they act.</p>
+      <p><a href="https://www.sjc.edu/application/files/4415/9252/9739/Plato_Allegory_of_the_Cave_Summer_Classics_St_Johns_College.pdf">Republic, 514a–517a</a> · <a href="https://adfonteslibrary.org/work-plato-phaedo">Phaedo, 115b–118a</a></p>
+  </template>
 
-    <section class="cave-stage" aria-labelledby="cave-shadows">
-      <figure class="cave-scene">
-        <img src="images/cave-shadows.webp" alt="Prisoners watch oversized shadows on the wall of a dim cave." width="1080" height="720">
-        <div class="cave-wall-objects" hidden>
-          <span class="cave-flame" aria-hidden="true"></span>
-          <div class="cave-build-labels" role="group" aria-label="Build 1 by team member">
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Ada Gong" data-build="1">Ada Gong</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Mia Cheng" data-build="1" data-build-path="builds/mia-cheng/build-1.pdf">Mia Cheng</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Kennedie Crawford" data-build="1">Kennedie Crawford</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Wilder Pritham" data-build="1">Wilder Pritham</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Morgan Duff" data-build="1" data-build-path="builds/morgan-duff/build-1.pdf">Morgan Duff</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Emma Banaie" data-build="1" data-build-path="builds/emma-banaie/build-1.pdf">Emma Banaie</button>
-          </div>
-        </div>
-      </figure>
-      <div class="cave-stage-copy">
-        <h2 id="cave-shadows" tabindex="-1">The Shadows</h2>
-        <p class="cave-build-hint" hidden>Select a team member’s shadow to read Build 1.</p>
-        <p>Sit with the prisoners. The shadows are the only part of the world they have ever seen.</p>
-        <details class="cave-explanation">
-          <summary>Reveal explanation</summary>
-          <p>For the prisoners, the shadows seem to be things in their own right. Their eyes register real patterns of light and dark, but the prisoners mistake those patterns for the whole of reality. Plato asks us to distinguish what we perceive from what we conclude about it.</p>
-        </details>
-        <h3>Reflection question</h3>
-        <p class="cave-question">Can you trust everything you perceive?</p>
-      </div>
-    </section>
+  <template id="reading-gita" data-title="The Bhagavad Gita">
+    <img class="reader-illustration" src="images/reading-gita.webp" alt="">
+      <p>Arjuna hesitates on the battlefield, and Krishna asks him to reconsider what it means to act. Krishna distinguishes the body as the field from the self that knows the field. He attributes action to nature and challenges Arjuna’s assumption that the witnessing self is the source of what happens. This distinction changes how Arjuna can understand his duty and his attachment to the results of his actions.</p>
+      <p><a href="https://vedabase.net/bg/13/index.htm">Bhagavad Gita, Chapter 13</a> · <a href="https://www.bhagavadgita.org.in/Chapters/2/47">Bhagavad Gita, 2.47</a></p>
+  </template>
 
-    <section class="cave-stage" aria-labelledby="cave-discovery">
-      <figure class="cave-scene">
-        <img src="images/cave-discovery.webp" alt="A prisoner turns toward a fire and the figures that cast the shadows." width="1080" height="720">
-        <div class="cave-wall-objects" hidden>
-          <span class="cave-flame" aria-hidden="true"></span>
-          <div class="cave-build-labels" role="group" aria-label="Build 3 by team member">
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Ada Gong" data-build="3">Ada Gong</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Mia Cheng" data-build="3" data-build-path="builds/mia-cheng/build-3.pdf">Mia Cheng</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Kennedie Crawford" data-build="3">Kennedie Crawford</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Wilder Pritham" data-build="3">Wilder Pritham</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Morgan Duff" data-build="3" data-build-path="builds/morgan-duff/build-3.pdf">Morgan Duff</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Emma Banaie" data-build="3" data-build-path="builds/emma-banaie/build-3.pdf">Emma Banaie</button>
-          </div>
-        </div>
-      </figure>
-      <div class="cave-stage-copy">
-        <h2 id="cave-discovery" tabindex="-1">The Discovery</h2>
-        <p class="cave-build-hint" hidden>Select a team member’s shadow to read Build 3.</p>
-        <p>Turn around. A fire and objects carried behind a low wall are casting the shadows.</p>
-        <details class="cave-explanation">
-          <summary>Reveal explanation</summary>
-          <p>The prisoner can now explain where the shadows come from. For Plato, learning involves turning attention toward the causes of what we see. The discovery also makes the prisoner aware of a previous assumption: that the shadows had no source beyond the wall.</p>
-        </details>
-        <h3>Reflection question</h3>
-        <p class="cave-question">What happens when your beliefs are challenged?</p>
-      </div>
-    </section>
+  <template id="reading-montaigne" data-title="Michel de Montaigne">
+    <img class="reader-illustration" src="images/reading-montaigne.webp" alt="">
+      <p>In “Of Repentance,” Montaigne writes about a self that changes from moment to moment. His account can contain contradictions because the person he describes changes with circumstances, moods, and intentions. Self-examination records those changes as they happen. Writing about himself lets him consider which changes arose from circumstance and which he helped bring about deliberately.</p>
+      <p><a href="https://en.wikisource.org/wiki/The_Essays_of_Montaigne/Book_III/Chapter_II">Essays, Book III, Chapter 2</a></p>
+  </template>
 
-    <section class="cave-stage" aria-labelledby="cave-escape">
-      <figure class="cave-scene">
-        <img src="images/cave-escape.webp" alt="A freed prisoner shields their eyes while climbing toward the mouth of the cave." width="1080" height="720">
-        <div class="cave-wall-objects" hidden>
-          <div class="cave-build-labels" role="group" aria-label="Build 4 by team member">
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Ada Gong" data-build="4">Ada Gong</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Mia Cheng" data-build="4" data-build-path="builds/mia-cheng/build-4.pdf">Mia Cheng</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Kennedie Crawford" data-build="4">Kennedie Crawford</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Wilder Pritham" data-build="4">Wilder Pritham</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Morgan Duff" data-build="4" data-build-path="builds/morgan-duff/build-4.pdf">Morgan Duff</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Emma Banaie" data-build="4" data-build-path="builds/emma-banaie/build-4.pdf">Emma Banaie</button>
-          </div>
-        </div>
-      </figure>
-      <div class="cave-stage-copy">
-        <h2 id="cave-escape" tabindex="-1">The Escape</h2>
-        <p class="cave-build-hint" hidden>Select a team member’s shadow to read Build 4.</p>
-        <p>Follow the prisoner up the rocky passage. At first, the daylight is painful and makes it harder to see.</p>
-        <details class="cave-explanation">
-          <summary>Reveal explanation</summary>
-          <p>The prisoner’s eyes need time to adjust. Outside, reflections are easier to look at before the prisoner can see the things they reflect. Plato presents education as a gradual reorientation that can make familiar beliefs feel less secure before new understanding takes hold.</p>
-        </details>
-        <h3>Reflection question</h3>
-        <p class="cave-question">Is discovering the truth always comfortable?</p>
-      </div>
-    </section>
+  <template id="reading-lucretius" data-title="Lucretius">
+    <img class="reader-illustration" src="images/reading-lucretius.webp" alt="">
+      <p>In <em>On the Nature of Things</em>, Lucretius argues that the mind and soul depend on the material body. Even if the same atoms were arranged in the same way again, a break in life would prevent the later being from remembering our present experiences. This is part of his argument that death leaves no subject who can experience it as a loss. For our discussion of narration, the passage raises the question of what allows a past experience to matter to the person who remembers it.</p>
+      <p><a href="https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/2242/Lucretius_1496_Bk.pdf#page=134">On the Nature of Things, Book III, 847–861</a></p>
+  </template>
 
-    <section class="cave-stage" aria-labelledby="cave-sun">
-      <figure class="cave-scene">
-        <img src="images/cave-sun.webp" alt="The freed prisoner looks out over a sunlit valley and a reflective pool." width="1080" height="720">
-        <div class="cave-wall-objects" hidden>
-          <div class="cave-build-labels" role="group" aria-label="Build 5 by team member">
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Ada Gong" data-build="5">Ada Gong</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Mia Cheng" data-build="5" data-build-path="builds/mia-cheng/build-5.pdf">Mia Cheng</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Kennedie Crawford" data-build="5">Kennedie Crawford</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Wilder Pritham" data-build="5">Wilder Pritham</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Morgan Duff" data-build="5" data-build-path="builds/morgan-duff/build-5.pdf">Morgan Duff</button>
-            <button class="cave-shadow" type="button" aria-haspopup="dialog" data-member="Emma Banaie" data-build="5" data-build-path="builds/emma-banaie/build-5.pdf">Emma Banaie</button>
-          </div>
-        </div>
-      </figure>
-      <div class="cave-stage-copy">
-        <h2 id="cave-sun" tabindex="-1">The Sun</h2>
-        <p class="cave-build-hint" hidden>Select a team member’s shadow to read Build 5.</p>
-        <p>Step into the open. The prisoner eventually looks toward the sun and sees how it makes the landscape visible.</p>
-        <details class="cave-explanation">
-          <summary>Reveal explanation</summary>
-          <p>In the Republic, the sun stands for the Good. Just as sunlight allows our eyes to see, Plato uses the Good to explain how things can be known and how the mind can understand them. The journey also makes the prisoner conscious of how each earlier way of seeing shaped what seemed real.</p>
-        </details>
-        <h3>Reflection question</h3>
-        <p class="cave-question">Can you ever fully understand reality?</p>
-      </div>
-    </section>
+  <template id="member-ada-gong" data-title="Ada Gong’s builds">
+    <p><a href="ada-gong.html">Personal page and journal</a></p>
+    <p>No personal build PDFs have been posted yet.</p>
+  </template>
 
-    <section class="cave-final" aria-labelledby="cave-reflection-heading">
-      <h2 id="cave-reflection-heading" tabindex="-1">Final reflection</h2>
-      <p class="cave-question">What does the cave represent in your own life?</p>
+  <template id="member-mia-cheng" data-title="Mia Cheng’s builds">
+    <p><a href="mia-cheng.html">Personal page and journal</a></p>
+    <details class="reader-build" data-pdf="builds/mia-cheng/build-1.pdf">
+      <summary>Build 1</summary>
+      <p><a href="builds/mia-cheng/build-1.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+    <details class="reader-build" data-pdf="builds/mia-cheng/build-3.pdf">
+      <summary>Build 3</summary>
+      <p><a href="builds/mia-cheng/build-3.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+    <details class="reader-build" data-pdf="builds/mia-cheng/build-4.pdf">
+      <summary>Build 4</summary>
+      <p><a href="builds/mia-cheng/build-4.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+    <details class="reader-build" data-pdf="builds/mia-cheng/build-5.pdf">
+      <summary>Build 5</summary>
+      <p><a href="builds/mia-cheng/build-5.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+  </template>
+
+  <template id="member-kennedie-crawford" data-title="Kennedie Crawford’s builds">
+    <p><a href="kennedie-crawford.html">Personal page and journal</a></p>
+    <p>No personal build PDFs have been posted yet.</p>
+  </template>
+
+  <template id="member-wilder-pritham" data-title="Wilder Pritham’s builds">
+    <p><a href="wilder-pritham.html">Personal page and journal</a></p>
+    <p>No personal build PDFs have been posted yet.</p>
+  </template>
+
+  <template id="member-morgan-duff" data-title="Morgan Duff’s builds">
+    <p><a href="morgan-duff.html">Personal page and journal</a></p>
+    <details class="reader-build" data-pdf="builds/morgan-duff/build-1.pdf">
+      <summary>Build 1</summary>
+      <p><a href="builds/morgan-duff/build-1.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+    <details class="reader-build" data-pdf="builds/morgan-duff/build-3.pdf">
+      <summary>Build 3</summary>
+      <p><a href="builds/morgan-duff/build-3.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+    <details class="reader-build" data-pdf="builds/morgan-duff/build-4.pdf">
+      <summary>Build 4</summary>
+      <p><a href="builds/morgan-duff/build-4.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+    <details class="reader-build" data-pdf="builds/morgan-duff/build-5.pdf">
+      <summary>Build 5</summary>
+      <p><a href="builds/morgan-duff/build-5.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+  </template>
+
+  <template id="member-emma-banaie" data-title="Emma Banaie’s builds">
+    <p><a href="emma-banaie.html">Personal page and journal</a></p>
+    <details class="reader-build" data-pdf="builds/emma-banaie/build-1.pdf">
+      <summary>Build 1</summary>
+      <p><a href="builds/emma-banaie/build-1.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+    <details class="reader-build" data-pdf="builds/emma-banaie/build-3.pdf">
+      <summary>Build 3</summary>
+      <p><a href="builds/emma-banaie/build-3.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+    <details class="reader-build" data-pdf="builds/emma-banaie/build-4.pdf">
+      <summary>Build 4</summary>
+      <p><a href="builds/emma-banaie/build-4.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+    <details class="reader-build" data-pdf="builds/emma-banaie/build-5.pdf">
+      <summary>Build 5</summary>
+      <p><a href="builds/emma-banaie/build-5.pdf">Open original PDF</a></p>
+      <div class="build-transcript"></div>
+    </details>
+  </template>
+
+  <template id="team-introduction" data-title="Team Introduction · Build 2">
+    <p>Build 2 is pending upload.</p>
+  </template>
+
+  <template id="team-conclusion" data-title="Team Conclusion · Build 6">
+    <p><a href="builds/build-6.pdf">Open Build 6 PDF</a></p>
+    <object class="reader-pdf" data="builds/build-6.pdf" type="application/pdf" aria-label="Build 6 PDF preview"></object>
+  </template>
+
+  <template id="art-cave-image" data-title="Cave image">
+    <img class="reader-art" src="images/Cave_image" alt="Cave image">
+    <p>AI-generated artwork from the team’s cave project.</p>
+  </template>
+
+  <template id="art-dream" data-title="Dream">
+    <img class="reader-art" src="images/Dream" alt="Dream">
+    <p>AI-generated artwork from the team’s collection.</p>
+  </template>
+
+  <template id="art-morgan" data-title="Morgan Duff’s AI Image">
+    <img class="reader-art" src="images/AI_pic-_Morgan" alt="Morgan Duff’s AI Image">
+    <p>The AI picture generated above represents how reconsolidation, a quality of consciousness, works. A core aspect of my argument is that consciousness is earned through the work/practice of reconsolidation. This is seen through the man sorting through his memories/experiences to build his identity.</p>
+  </template>
+
+  <template id="art-emma" data-title="Emma Banaie’s illustration">
+    <img class="reader-art" src="images/Emma_s_image_.png" alt="Emma Banaie’s illustration">
+  </template>
+
+  <template id="art-wilder" data-title="Wilder Pritham’s illustration">
+    <img class="reader-art" src="images/Wilder_illustration.jpg" alt="Wilder Pritham’s illustration">
+  </template>
+
+  <template id="reflection" data-title="Final reflection">
+    <p class="cave-question">What does the cave represent in your own life?</p>
       <p>Think of a belief you once took for granted. What helped you see it differently, and what questions are still open?</p>
       <p>Plato’s prisoner first makes sense of appearances, then learns what causes them. That shift connects perception to knowledge. Looking back at the shadows also makes the prisoner aware of how their own point of view shaped what they believed, a form of reflexive consciousness.</p>
       <p><a href="team-reading.html#reading-plato">Read the Plato summary on Team Reading</a></p>
-    </section>
-
-    <nav class="cave-actions" aria-label="Cave journey" hidden>
-      <button type="button" id="cave-back">Back</button>
-      <button type="button" id="cave-next">Next</button>
-    </nav>
-  </main>
-
-  <dialog class="cave-build-reader" aria-labelledby="cave-build-title">
-    <header class="cave-reader-header">
-      <h2 id="cave-build-title"></h2>
-      <form method="dialog"><button type="submit" autofocus>Close</button></form>
-    </header>
-    <div class="cave-reader-body">
-      <p id="cave-build-status" role="status"></p>
-      <p id="cave-build-source" hidden><a id="cave-build-pdf" target="_blank" rel="noopener">Open original PDF <span aria-hidden="true">↗</span></a></p>
-      <div id="cave-build-text"></div>
-    </div>
-  </dialog>
-
-  <footer class="site-footer">
-    <p>Built by our group with help from an AI agent.</p>
-  </footer>
+    <details class="reader-build"><summary>The four stages of the allegory</summary>
+      <section><h3>The Shadows</h3><img class="reader-illustration" loading="lazy" src="images/cave-shadows.webp" alt="Prisoners watch oversized shadows on the wall of a dim cave." width="1080" height="720"><p>Sit with the prisoners. The shadows are the only part of the world they have ever seen.</p><p>For the prisoners, the shadows seem to be things in their own right. Their eyes register real patterns of light and dark, but the prisoners mistake those patterns for the whole of reality. Plato asks us to distinguish what we perceive from what we conclude about it.</p><p><em>Can you trust everything you perceive?</em></p></section>
+      <section><h3>The Discovery</h3><img class="reader-illustration" loading="lazy" src="images/cave-discovery.webp" alt="A prisoner turns toward a fire and the figures that cast the shadows." width="1080" height="720"><p>Turn around. A fire and objects carried behind a low wall are casting the shadows.</p><p>The prisoner can now explain where the shadows come from. For Plato, learning involves turning attention toward the causes of what we see. The discovery also makes the prisoner aware of a previous assumption: that the shadows had no source beyond the wall.</p><p><em>What happens when your beliefs are challenged?</em></p></section>
+      <section><h3>The Escape</h3><img class="reader-illustration" loading="lazy" src="images/cave-escape.webp" alt="A freed prisoner shields their eyes while climbing toward the mouth of the cave." width="1080" height="720"><p>Follow the prisoner up the rocky passage. At first, the daylight is painful and makes it harder to see.</p><p>The prisoner’s eyes need time to adjust. Outside, reflections are easier to look at before the prisoner can see the things they reflect. Plato presents education as a gradual reorientation that can make familiar beliefs feel less secure before new understanding takes hold.</p><p><em>Is discovering the truth always comfortable?</em></p></section>
+      <section><h3>The Sun</h3><img class="reader-illustration" loading="lazy" src="images/cave-sun.webp" alt="The freed prisoner looks out over a sunlit valley and a reflective pool." width="1080" height="720"><p>Step into the open. The prisoner eventually looks toward the sun and sees how it makes the landscape visible.</p><p>In the Republic, the sun stands for the Good. Just as sunlight allows our eyes to see, Plato uses the Good to explain how things can be known and how the mind can understand them. The journey also makes the prisoner conscious of how each earlier way of seeing shaped what seemed real.</p><p><em>Can you ever fully understand reality?</em></p></section>
+    </details>
+  </template>
 </body>
 </html>
