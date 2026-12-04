@@ -5,113 +5,143 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#16110e">
   <title>Logs of Lawrence</title>
-  <link rel="preload" as="image" href="images/world-inside.webp">
+  <link rel="preload" as="image" href="images/cave-threshold.webp">
   <link rel="stylesheet" href="world.css?v=1">
-  <script src="world.js?v=1" defer></script>
+  <link rel="stylesheet" href="journey.css?v=1">
+  <script src="world.js?v=2" defer></script>
 </head>
-<body class="world">
+<body class="world journey">
   <a class="world-skip" href="#main">Skip to content</a>
   <header class="world-header">
-    <span class="world-name">Logs of Lawrence</span>
+    <a class="world-name" href="#threshold">Logs of Lawrence</a>
     <nav class="world-nav" aria-label="Environments"><ul>
-        <li><a href="#inside-the-cave" data-destination="inside-the-cave">Inside the Cave</a></li>
+        <li><a href="#inside-the-cave" data-destination="inside-the-cave">Enter the Cave</a></li>
+        <li><a href="#explore-the-cave" data-destination="explore-the-cave">Explore the Cave</a></li>
         <li><a href="#toward-the-light" data-destination="toward-the-light">Toward the Light</a></li>
-        <li><a href="#beyond-the-cave" data-destination="beyond-the-cave">Beyond the Cave</a></li>
+        <li><a href="#beyond-the-cave" data-destination="beyond-the-cave">Step Outside</a></li>
       </ul></nav>
   </header>
   <main id="main">
-    <section id="inside-the-cave" class="environment environment-inside" aria-labelledby="inside-title">
-      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
-      <div class="environment-content">
-        <div class="inside-set">
-          <div class="scene-copy">
-            <h1 id="inside-title" tabindex="-1">Logs of<br>Lawrence</h1>
-            <p>What if the shadows were all you knew?</p>
-          </div>
-          <ul class="wall-names" aria-label="Individual builds">
-            <li><a href="ada-gong.html" data-reader="member-ada-gong">Ada Gong</a></li>
-            <li><a href="mia-cheng.html" data-reader="member-mia-cheng">Mia Cheng</a></li>
-            <li><a href="kennedie-crawford.html" data-reader="member-kennedie-crawford">Kennedie Crawford</a></li>
-            <li><a href="wilder-pritham.html" data-reader="member-wilder-pritham">Wilder Pritham</a></li>
-            <li><a href="morgan-duff.html" data-reader="member-morgan-duff">Morgan Duff</a></li>
-            <li><a href="emma-banaie.html" data-reader="member-emma-banaie">Emma Banaie</a></li>
-          </ul>
-          <a class="trail trail-light" href="#toward-the-light">Follow the light <span aria-hidden="true">↗</span></a>
-        </div>
+    <section id="threshold" class="environment environment-threshold" aria-labelledby="threshold-title">
+      <div class="environment-scene" aria-hidden="true"></div>
+      <div class="threshold-content">
+        <h1 id="threshold-title" tabindex="-1">LOGS OF LAWRENCE</h1>
+        <a class="trail threshold-enter" href="#inside-the-cave">Enter the Cave <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
 
-        <section class="stone-shelf" aria-labelledby="reading-title">
-          <h2 id="reading-title">Team Readings</h2>
-          <div class="tablet-grid">
-            <a class="tablet" href="team-reading.html#reading-plato" data-reader="reading-plato">
-              <img src="images/cave-shadows.webp" alt="" width="480" height="320">
-              <span><strong>Plato</strong><small>Shadows, appearances, and what it takes to see differently.</small></span>
-            </a>
-            <a class="tablet" href="team-reading.html#reading-gita" data-reader="reading-gita">
-              <img src="images/reading-gita.webp" alt="" width="480" height="320">
-              <span><strong>The Bhagavad Gita</strong><small>Arjuna questions who acts and what it means to do one’s duty.</small></span>
-            </a>
-            <a class="tablet" href="team-reading.html#reading-montaigne" data-reader="reading-montaigne">
-              <img src="images/reading-montaigne.webp" alt="" width="480" height="320">
-              <span><strong>Michel de Montaigne</strong><small>A self-portrait of someone who changes from moment to moment.</small></span>
-            </a>
-            <a class="tablet" href="team-reading.html#reading-lucretius" data-reader="reading-lucretius">
-              <img src="images/reading-lucretius.webp" alt="" width="480" height="320">
-              <span><strong>Lucretius</strong><small>What memory and the material body make possible.</small></span>
-            </a>
+    <section id="inside-the-cave" class="environment environment-inside flashlight-chamber" aria-labelledby="inside-title">
+      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
+      <h2 id="inside-title" class="chamber-instruction" tabindex="-1">Sweep the cave wall with your light.</h2>
+      <ul class="cave-wall" aria-label="Team members">
+            <li><a href="ada-gong.html">Ada Gong</a></li>
+            <li><a href="mia-cheng.html">Mia Cheng</a></li>
+            <li><a href="kennedie-crawford.html">Kennedie Crawford</a></li>
+            <li><a href="wilder-pritham.html">Wilder Pritham</a></li>
+            <li><a href="morgan-duff.html">Morgan Duff</a></li>
+            <li><a href="emma-banaie.html">Emma Banaie</a></li>
+          </ul>
+      <div class="flashlight-veil" aria-hidden="true"></div>
+      <div class="chamber-exit"><a class="trail" href="#explore-the-cave">Explore the Cave <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section id="explore-the-cave" class="environment environment-reading station-1" aria-labelledby="station-title-1" data-section="explore-the-cave">
+      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
+      <div class="station-content">
+        <article class="stone-discovery">
+          <figure class="station-image"><img src="images/cave-shadows.webp" alt="Cave wall with prisoners and firelight" width="640" height="430" loading="lazy"></figure>
+          <div class="station-text">
+            <h2 id="station-title-1" tabindex="-1">Plato</h2>
+            <p>In the <em>Republic</em>, prisoners in a cave take shadows for reality because the shadows are all they have known. A freed prisoner gradually learns to see what casts the shadows and eventually understands the sun as the source of the light that makes sight possible. In the <em>Phaedo</em>, Socrates faces death by examining what he fears and what he takes himself to be. Together, the readings show how reflection can change both what a person believes and how they act.</p>
+      <p><a href="https://www.sjc.edu/application/files/4415/9252/9739/Plato_Allegory_of_the_Cave_Summer_Classics_St_Johns_College.pdf">Republic, 514a–517a</a> · <a href="https://adfonteslibrary.org/work-plato-phaedo">Phaedo, 115b–118a</a></p>
+            <nav class="station-path" aria-label="Reading path">
+              <a class="trail" href="#inside-the-cave"><span aria-hidden="true">‹</span> Back</a>
+              <a class="trail" href="#reading-stop-gita">Continue Exploring <span aria-hidden="true">↗</span></a>
+            </nav>
           </div>
-        </section>
+        </article>
+      </div>
+    </section>
+
+    <section id="reading-stop-gita" class="environment environment-reading station-2" aria-labelledby="station-title-2" data-section="explore-the-cave">
+      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
+      <div class="station-content">
+        <article class="stone-discovery">
+          <figure class="station-image"><img src="images/reading-gita.webp" alt="Arjuna and Krishna speaking in a chariot" width="640" height="430" loading="lazy"></figure>
+          <div class="station-text">
+            <h2 id="station-title-2" tabindex="-1">The Bhagavad Gita</h2>
+            <p>Arjuna hesitates on the battlefield, and Krishna asks him to reconsider what it means to act. Krishna distinguishes the body as the field from the self that knows the field. He attributes action to nature and challenges Arjuna’s assumption that the witnessing self is the source of what happens. This distinction changes how Arjuna can understand his duty and his attachment to the results of his actions.</p>
+      <p><a href="https://vedabase.net/bg/13/index.htm">Bhagavad Gita, Chapter 13</a> · <a href="https://www.bhagavadgita.org.in/Chapters/2/47">Bhagavad Gita, 2.47</a></p>
+            <nav class="station-path" aria-label="Reading path">
+              <a class="trail" href="#explore-the-cave"><span aria-hidden="true">‹</span> Back</a>
+              <a class="trail" href="#reading-stop-montaigne">Continue Exploring <span aria-hidden="true">↗</span></a>
+            </nav>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reading-stop-montaigne" class="environment environment-reading station-3" aria-labelledby="station-title-3" data-section="explore-the-cave">
+      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
+      <div class="station-content">
+        <article class="stone-discovery">
+          <figure class="station-image"><img src="images/reading-montaigne.webp" alt="A writer looking at shifting reflections in a mirror" width="640" height="430" loading="lazy"></figure>
+          <div class="station-text">
+            <h2 id="station-title-3" tabindex="-1">Michel de Montaigne</h2>
+            <p>In “Of Repentance,” Montaigne writes about a self that changes from moment to moment. His account can contain contradictions because the person he describes changes with circumstances, moods, and intentions. Self-examination records those changes as they happen. Writing about himself lets him consider which changes arose from circumstance and which he helped bring about deliberately.</p>
+      <p><a href="https://en.wikisource.org/wiki/The_Essays_of_Montaigne/Book_III/Chapter_II">Essays, Book III, Chapter 2</a></p>
+            <nav class="station-path" aria-label="Reading path">
+              <a class="trail" href="#reading-stop-gita"><span aria-hidden="true">‹</span> Back</a>
+              <a class="trail" href="#reading-stop-lucretius">Continue Exploring <span aria-hidden="true">↗</span></a>
+            </nav>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reading-stop-lucretius" class="environment environment-reading station-4" aria-labelledby="station-title-4" data-section="explore-the-cave">
+      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
+      <div class="station-content">
+        <article class="stone-discovery">
+          <figure class="station-image"><img src="images/reading-lucretius.webp" alt="A figure partly dissolving into particles" width="640" height="430" loading="lazy"></figure>
+          <div class="station-text">
+            <h2 id="station-title-4" tabindex="-1">Lucretius</h2>
+            <p>In <em>On the Nature of Things</em>, Lucretius argues that the mind and soul depend on the material body. Even if the same atoms were arranged in the same way again, a break in life would prevent the later being from remembering our present experiences. This is part of his argument that death leaves no subject who can experience it as a loss. For our discussion of narration, the passage raises the question of what allows a past experience to matter to the person who remembers it.</p>
+      <p><a href="https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/2242/Lucretius_1496_Bk.pdf#page=134">On the Nature of Things, Book III, 847–861</a></p>
+            <nav class="station-path" aria-label="Reading path">
+              <a class="trail" href="#reading-stop-montaigne"><span aria-hidden="true">‹</span> Back</a>
+              <a class="trail" href="#toward-the-light">Continue Exploring <span aria-hidden="true">↗</span></a>
+            </nav>
+          </div>
+        </article>
       </div>
     </section>
 
     <section id="toward-the-light" class="environment environment-passage" aria-labelledby="passage-title">
       <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
       <div class="environment-content">
-        <div class="scene-copy">
-          <h2 id="passage-title" tabindex="-1">Toward the Light</h2>
-        </div>
-        <section class="outpost" aria-labelledby="outpost-title">
-          <div class="outpost-heading">
-            <h3 id="outpost-title">The Lawrence Outpost</h3>
-            <span>Individual Builds</span>
-          </div>
-          <div class="poster-grid">
-            <a class="poster" href="ada-gong.html" data-reader="member-ada-gong">
-              <strong>Ada Gong</strong>
-              <img src="images/portrait-ada.webp" alt="" width="220" height="156" loading="lazy">
-              <span>Explore builds <span aria-hidden="true">↗</span></span>
+        <div class="scene-copy"><h2 id="passage-title" tabindex="-1">Toward the Light</h2></div>
+        <section class="outpost build-outpost" aria-labelledby="outpost-title">
+          <div class="outpost-heading"><h3 id="outpost-title">The Lawrence Outpost</h3><span>Team Builds</span></div>
+          <div class="team-posters">
+            <article class="poster poster-pending">
+              <span class="poster-kicker">Build 2</span>
+              <strong>Team Introduction</strong>
+              <p>The original project has yet to be uploaded.</p>
+            </article>
+            <a class="poster" href="builds/build-6.pdf" data-reader="team-conclusion">
+              <span class="poster-kicker">Build 6</span>
+              <strong>Team Conclusion</strong>
+              <img src="images/build-6-preview.webp" alt="First page of the Team Conclusion" width="417" height="540" loading="lazy">
+              <p>How the team’s readings changed its understanding of reflexivity and reconsolidation.</p>
+              <span>Read Build 6 <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="poster" href="mia-cheng.html" data-reader="member-mia-cheng">
-              <strong>Mia Cheng</strong>
-              <img src="images/portrait-mia.webp" alt="" width="220" height="156" loading="lazy">
-              <span>Explore builds <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="poster" href="kennedie-crawford.html" data-reader="member-kennedie-crawford">
-              <strong>Kennedie Crawford</strong>
-              <img src="images/portrait-kennedie.webp" alt="" width="220" height="156" loading="lazy">
-              <span>Explore builds <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="poster" href="wilder-pritham.html" data-reader="member-wilder-pritham">
-              <strong>Wilder Pritham</strong>
-              <img src="images/portrait-wilder.webp" alt="" width="220" height="156" loading="lazy">
-              <span>Explore builds <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="poster" href="morgan-duff.html" data-reader="member-morgan-duff">
-              <strong>Morgan Duff</strong>
-              <img src="images/portrait-morgan.webp" alt="" width="220" height="156" loading="lazy">
-              <span>Explore builds <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="poster" href="emma-banaie.html" data-reader="member-emma-banaie">
-              <strong>Emma Banaie</strong>
-              <img src="images/portrait-emma.webp" alt="" width="220" height="156" loading="lazy">
-              <span>Explore builds <span aria-hidden="true">↗</span></span>
-            </a>
-          </div>
-          <div class="outpost-builds">
-            <a href="team-builds.html#team-introduction" data-reader="team-introduction">Team Introduction <small>Build 2</small></a>
-            <a href="builds/build-6.pdf" data-reader="team-conclusion">Team Conclusion <small>Build 6</small></a>
           </div>
         </section>
-        <a class="trail" href="#beyond-the-cave">Step outside <span aria-hidden="true">↗</span></a>
+        <div class="passage-path">
+          <a class="trail" href="#reading-stop-lucretius"><span aria-hidden="true">‹</span> Back to the readings</a>
+          <a class="trail" href="#beyond-the-cave">Step Outside <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
@@ -122,7 +152,7 @@
           <h2 id="outside-title" tabindex="-1">Beyond the Cave</h2>
           <p>Team Artwork</p>
         </div>
-        <div class="gallery" aria-label="Team Artwork">
+        <div class="gallery forest-path" aria-label="Team Artwork">
           <a class="gallery-stand" href="images/Cave_image" data-reader="art-cave-image">
             <span class="gallery-frame"><img src="images/art-thumb-cave-image.webp" alt="" width="360" height="244" loading="lazy"></span>
             <strong>Cave image</strong>
@@ -139,18 +169,25 @@
             <span class="gallery-frame"><img src="images/art-thumb-emma.webp" alt="" width="360" height="244" loading="lazy"></span>
             <strong>Emma Banaie’s illustration</strong>
           </a>
+          <a class="gallery-stand" href="images/mia-narration.webp" data-reader="art-mia">
+            <span class="gallery-frame"><img src="images/art-thumb-mia.webp" alt="" width="360" height="244" loading="lazy"></span>
+            <strong>Narration and the Imagined Future</strong>
+          </a>
           <a class="gallery-stand" href="images/Wilder_illustration.jpg" data-reader="art-wilder">
             <span class="gallery-frame"><img src="images/art-thumb-wilder.webp" alt="" width="360" height="244" loading="lazy"></span>
             <strong>Wilder Pritham’s illustration</strong>
           </a>
         </div>
         <div class="outside-actions">
-          <a class="trail" href="#inside-the-cave">Return to the cave <span aria-hidden="true">↖</span></a>
+          <a class="trail" href="#toward-the-light"><span aria-hidden="true">‹</span> Back to the outpost</a>
+          <a class="trail" href="#inside-the-cave">Return to the Cave <span aria-hidden="true">↖</span></a>
           <a class="trail" href="team-reading.html#reading-plato" data-reader="reflection">Final reflection</a>
         </div>
       </div>
     </section>
   </main>
+
+  <div class="walking-view" aria-hidden="true"></div>
 
   <dialog class="world-reader" aria-labelledby="world-reader-title">
     <div class="reader-bar">
@@ -159,121 +196,6 @@
     </div>
     <div id="world-reader-body" class="reader-body"></div>
   </dialog>
-
-  <template id="reading-plato" data-title="Plato">
-    <img class="reader-illustration" src="images/cave-shadows.webp" alt="">
-      <p>In the <em>Republic</em>, prisoners in a cave take shadows for reality because the shadows are all they have known. A freed prisoner gradually learns to see what casts the shadows and eventually understands the sun as the source of the light that makes sight possible. In the <em>Phaedo</em>, Socrates faces death by examining what he fears and what he takes himself to be. Together, the readings show how reflection can change both what a person believes and how they act.</p>
-      <p><a href="https://www.sjc.edu/application/files/4415/9252/9739/Plato_Allegory_of_the_Cave_Summer_Classics_St_Johns_College.pdf">Republic, 514a–517a</a> · <a href="https://adfonteslibrary.org/work-plato-phaedo">Phaedo, 115b–118a</a></p>
-  </template>
-
-  <template id="reading-gita" data-title="The Bhagavad Gita">
-    <img class="reader-illustration" src="images/reading-gita.webp" alt="">
-      <p>Arjuna hesitates on the battlefield, and Krishna asks him to reconsider what it means to act. Krishna distinguishes the body as the field from the self that knows the field. He attributes action to nature and challenges Arjuna’s assumption that the witnessing self is the source of what happens. This distinction changes how Arjuna can understand his duty and his attachment to the results of his actions.</p>
-      <p><a href="https://vedabase.net/bg/13/index.htm">Bhagavad Gita, Chapter 13</a> · <a href="https://www.bhagavadgita.org.in/Chapters/2/47">Bhagavad Gita, 2.47</a></p>
-  </template>
-
-  <template id="reading-montaigne" data-title="Michel de Montaigne">
-    <img class="reader-illustration" src="images/reading-montaigne.webp" alt="">
-      <p>In “Of Repentance,” Montaigne writes about a self that changes from moment to moment. His account can contain contradictions because the person he describes changes with circumstances, moods, and intentions. Self-examination records those changes as they happen. Writing about himself lets him consider which changes arose from circumstance and which he helped bring about deliberately.</p>
-      <p><a href="https://en.wikisource.org/wiki/The_Essays_of_Montaigne/Book_III/Chapter_II">Essays, Book III, Chapter 2</a></p>
-  </template>
-
-  <template id="reading-lucretius" data-title="Lucretius">
-    <img class="reader-illustration" src="images/reading-lucretius.webp" alt="">
-      <p>In <em>On the Nature of Things</em>, Lucretius argues that the mind and soul depend on the material body. Even if the same atoms were arranged in the same way again, a break in life would prevent the later being from remembering our present experiences. This is part of his argument that death leaves no subject who can experience it as a loss. For our discussion of narration, the passage raises the question of what allows a past experience to matter to the person who remembers it.</p>
-      <p><a href="https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/2242/Lucretius_1496_Bk.pdf#page=134">On the Nature of Things, Book III, 847–861</a></p>
-  </template>
-
-  <template id="member-ada-gong" data-title="Ada Gong’s builds">
-    <p><a href="ada-gong.html">Personal page and journal</a></p>
-    <p>No personal build PDFs have been posted yet.</p>
-  </template>
-
-  <template id="member-mia-cheng" data-title="Mia Cheng’s builds">
-    <p><a href="mia-cheng.html">Personal page and journal</a></p>
-    <details class="reader-build" data-pdf="builds/mia-cheng/build-1.pdf">
-      <summary>Build 1</summary>
-      <p><a href="builds/mia-cheng/build-1.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-    <details class="reader-build" data-pdf="builds/mia-cheng/build-3.pdf">
-      <summary>Build 3</summary>
-      <p><a href="builds/mia-cheng/build-3.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-    <details class="reader-build" data-pdf="builds/mia-cheng/build-4.pdf">
-      <summary>Build 4</summary>
-      <p><a href="builds/mia-cheng/build-4.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-    <details class="reader-build" data-pdf="builds/mia-cheng/build-5.pdf">
-      <summary>Build 5</summary>
-      <p><a href="builds/mia-cheng/build-5.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-  </template>
-
-  <template id="member-kennedie-crawford" data-title="Kennedie Crawford’s builds">
-    <p><a href="kennedie-crawford.html">Personal page and journal</a></p>
-    <p>No personal build PDFs have been posted yet.</p>
-  </template>
-
-  <template id="member-wilder-pritham" data-title="Wilder Pritham’s builds">
-    <p><a href="wilder-pritham.html">Personal page and journal</a></p>
-    <p>No personal build PDFs have been posted yet.</p>
-  </template>
-
-  <template id="member-morgan-duff" data-title="Morgan Duff’s builds">
-    <p><a href="morgan-duff.html">Personal page and journal</a></p>
-    <details class="reader-build" data-pdf="builds/morgan-duff/build-1.pdf">
-      <summary>Build 1</summary>
-      <p><a href="builds/morgan-duff/build-1.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-    <details class="reader-build" data-pdf="builds/morgan-duff/build-3.pdf">
-      <summary>Build 3</summary>
-      <p><a href="builds/morgan-duff/build-3.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-    <details class="reader-build" data-pdf="builds/morgan-duff/build-4.pdf">
-      <summary>Build 4</summary>
-      <p><a href="builds/morgan-duff/build-4.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-    <details class="reader-build" data-pdf="builds/morgan-duff/build-5.pdf">
-      <summary>Build 5</summary>
-      <p><a href="builds/morgan-duff/build-5.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-  </template>
-
-  <template id="member-emma-banaie" data-title="Emma Banaie’s builds">
-    <p><a href="emma-banaie.html">Personal page and journal</a></p>
-    <details class="reader-build" data-pdf="builds/emma-banaie/build-1.pdf">
-      <summary>Build 1</summary>
-      <p><a href="builds/emma-banaie/build-1.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-    <details class="reader-build" data-pdf="builds/emma-banaie/build-3.pdf">
-      <summary>Build 3</summary>
-      <p><a href="builds/emma-banaie/build-3.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-    <details class="reader-build" data-pdf="builds/emma-banaie/build-4.pdf">
-      <summary>Build 4</summary>
-      <p><a href="builds/emma-banaie/build-4.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-    <details class="reader-build" data-pdf="builds/emma-banaie/build-5.pdf">
-      <summary>Build 5</summary>
-      <p><a href="builds/emma-banaie/build-5.pdf">Open original PDF</a></p>
-      <div class="build-transcript"></div>
-    </details>
-  </template>
-
-  <template id="team-introduction" data-title="Team Introduction · Build 2">
-    <p>Build 2 is pending upload.</p>
-  </template>
 
   <template id="team-conclusion" data-title="Team Conclusion · Build 6">
     <p><a href="builds/build-6.pdf">Open Build 6 PDF</a></p>
@@ -301,6 +223,11 @@
 
   <template id="art-wilder" data-title="Wilder Pritham’s illustration">
     <img class="reader-art" src="images/Wilder_illustration.jpg" alt="Wilder Pritham’s illustration">
+  </template>
+
+  <template id="art-mia" data-title="Narration and the Imagined Future">
+    <img class="reader-art" src="images/mia-narration.webp" alt="A woman stands between ribbons of film showing memories and possible futures">
+    <p>Mia Cheng’s illustration of narration as a quality of consciousness. The film strips connect remembered experiences and imagined possibilities to the present self.</p>
   </template>
 
   <template id="reflection" data-title="Final reflection">
