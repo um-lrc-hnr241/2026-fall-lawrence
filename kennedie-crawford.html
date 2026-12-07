@@ -33,11 +33,28 @@
           <p>No journal entries posted yet.</p>
         </section>
       </div>
+      <section class="member-artwork" aria-labelledby="personal-artwork">
+        <h2 id="personal-artwork">Individual Artwork</h2>
+        <a href="images/kennedie-ai.webp" data-reader="art-kennedie">
+          <img src="images/kennedie-ai.webp" alt="Two glowing brain outlines light a stone tunnel with two figures" width="1440" height="960" loading="lazy">
+        </a>
+        <h3>Kennedie Crawford’s AI Image</h3>
+      </section>
       <p><a class="trail member-return" href="index.html#inside-the-cave">Return to the Cave</a></p>
     </div>
   </main>
   <footer class="site-footer">
     <p>Built by our group with help from an AI agent.</p>
   </footer>
+  <dialog class="world-reader" aria-labelledby="world-reader-title">
+    <div class="reader-bar">
+      <h2 id="world-reader-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div id="world-reader-body" class="reader-body"></div>
+  </dialog>
+  <template id="art-kennedie" data-title="Kennedie Crawford’s AI Image">
+    <img class="reader-art" src="images/kennedie-ai.webp" alt="Two glowing brain outlines light a stone tunnel with two figures" width="1440" height="960">
+  </template>
 </body>
 </html>

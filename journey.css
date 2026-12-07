@@ -166,7 +166,7 @@
 .passage-path { justify-content: space-between; }
 .build-outpost .outpost-heading { align-items: baseline; }
 
-.forest-path { grid-template-columns: repeat(7, minmax(0,1fr)); align-items: end; margin-bottom: clamp(1rem, 4vh, 3rem); }
+.forest-path { grid-template-columns: repeat(8, minmax(0,1fr)); align-items: end; margin-bottom: clamp(1rem, 4vh, 3rem); }
 .forest-path .gallery-stand:nth-child(2) { margin-bottom: 11vh; rotate: 2deg; }
 .forest-path .gallery-stand:nth-child(3) { margin-bottom: 18vh; rotate: -2deg; }
 .forest-path .gallery-stand:nth-child(4) { margin-bottom: 10vh; rotate: 2.5deg; }
