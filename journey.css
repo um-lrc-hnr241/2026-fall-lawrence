@@ -146,6 +146,17 @@
 .station-text h2 { margin: 0; font: 400 clamp(2.05rem, 5vw, 4.35rem)/1 var(--display); }
 .station-text p { margin: 0.9rem 0 0; color: #f7e9d1; }
 .station-text p a { color: #ffda9d; text-underline-offset: 0.2em; }
+.station-quotation { margin: 1rem 0 0; }
+.station-quotation blockquote {
+  margin: 0;
+  padding-inline-start: 0.95rem;
+  border-inline-start: 2px solid #c19b69;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.55;
+}
+.station-quotation blockquote p:first-child { margin-top: 0; }
+.station-quotation figcaption { margin: 0.75rem 0 0; color: #f7e9d1; font-size: 0.9rem; }
+.station-quotation figcaption a { color: #ffda9d; text-underline-offset: 0.2em; }
 .station-path, .passage-path { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
 .station-path { justify-content: space-between; }
 
