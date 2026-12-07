@@ -1,3 +1,4 @@
+:root { --build-ink: #352015; }
 .world-name { text-decoration: none; color: inherit; }
 .world-header:has(.world-nav a) { background: #130e0beb; }
 .journey .world-header { background: linear-gradient(#0c0908ef, #100d0aca); }
@@ -201,14 +202,25 @@
 }
 .member-profile .member-main :is(h1,h2) { color: var(--cream); font-family: var(--display); }
 .member-profile .member-main a { color: #ffd89e; }
-.member-profile .personal-columns { display: grid; gap: 1.4rem; }
+.member-profile .personal-columns { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.member-profile .personal-panel,
+.member-profile .personal-panel h2 { color: var(--build-ink); }
+.member-profile .personal-panel a { color: #713d1c; }
 .member-profile .personal-build { border-block-end: 1px solid #93704780; padding: 0.65rem 0; }
 .member-profile .personal-build summary { min-height: 2.75rem; cursor: pointer; }
+.team-builds :is(h1,h2,h3),
+.team-posters .poster :is(strong,.poster-kicker),
+details[data-pdf] > summary { color: var(--build-ink); }
+.build-reader .reader-bar {
+  background: #fbefd8;
+  color: var(--build-ink);
+  border-bottom: 1px solid #bb9362;
+}
 .build-transcript {
   max-width: 74ch;
   margin-block: 0.6rem 1rem;
   padding: clamp(0.85rem, 4vw, 2.25rem);
-  color: #352015;
+  color: var(--build-ink);
   background: #fbefd8;
   border: 1px solid #bb9362;
   border-radius: 0.15rem;

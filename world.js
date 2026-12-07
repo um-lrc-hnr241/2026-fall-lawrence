@@ -143,6 +143,7 @@ if (typeof reader?.showModal === "function") {
       event.preventDefault();
       readerTitle.textContent = template.dataset.title;
       readerBody.replaceChildren(template.content.cloneNode(true));
+      reader.classList.toggle("build-reader", Boolean(readerBody.querySelector("details[data-pdf]")));
       reader.showModal();
       readerBody.scrollTop = 0;
     });
