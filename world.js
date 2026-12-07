@@ -114,14 +114,12 @@ async function loadBuild(details) {
   details.dataset.loading = "true";
   transcript.textContent = "Loading build text…";
   try {
-    const response = await fetch(details.dataset.pdf.replace(/\.pdf$/, ".txt"));
+    const response = await fetch(details.dataset.pdf.replace(/\.pdf$/, ".html"));
     if (!response.ok) throw new Error("Build text unavailable");
-    const text = await response.text();
-    transcript.replaceChildren(...text.trim().split(/\n\s*\n/).map((paragraph) => {
-      const element = document.createElement("p");
-      element.textContent = paragraph;
-      return element;
-    }));
+    const document = new DOMParser().parseFromString(await response.text(), "text/html");
+    const article = document.querySelector("article.build-document");
+    if (!article?.textContent.trim()) throw new Error("Build text is empty");
+    transcript.replaceChildren(article);
     details.dataset.loaded = "true";
   } catch {
     transcript.textContent = "The text could not load. The original PDF is available above.";
@@ -130,9 +128,9 @@ async function loadBuild(details) {
   }
 }
 
-for (const details of document.querySelectorAll("details[data-pdf]")) {
-  details.addEventListener("toggle", () => loadBuild(details));
-}
+document.addEventListener("toggle", (event) => {
+  if (event.target.matches("details[data-pdf]")) loadBuild(event.target);
+}, true);
 
 if (typeof reader?.showModal === "function") {
   const readerTitle = document.querySelector("#world-reader-title");

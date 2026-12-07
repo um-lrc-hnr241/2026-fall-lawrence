@@ -204,7 +204,41 @@
 .member-profile .personal-columns { display: grid; gap: 1.4rem; }
 .member-profile .personal-build { border-block-end: 1px solid #93704780; padding: 0.65rem 0; }
 .member-profile .personal-build summary { min-height: 2.75rem; cursor: pointer; }
-.member-profile .build-transcript { max-width: 70ch; }
+.build-transcript {
+  max-width: 74ch;
+  margin-block: 0.6rem 1rem;
+  padding: clamp(0.85rem, 4vw, 2.25rem);
+  color: #352015;
+  background: #fbefd8;
+  border: 1px solid #bb9362;
+  border-radius: 0.15rem;
+  font: 1.06rem/1.7 var(--serif);
+}
+.build-transcript:empty { display: none; }
+.build-document > :first-child { margin-top: 0; }
+.build-document > :last-child { margin-bottom: 0; }
+.build-document :is(h3,h4,h5) {
+  color: inherit;
+  font-family: inherit;
+  line-height: 1.3;
+}
+.build-document h3 { font-size: 1.45em; }
+.build-document h4 { font-size: 1.2em; }
+.build-document h5 { font-size: 1.05em; }
+.build-document .build-centered { text-align: center; }
+.build-document .build-indent { text-indent: 2em; }
+.build-document .build-source,
+.build-document .build-byline { font-size: 0.94em; }
+.build-document blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid #b88c5e;
+}
+.build-document .build-verse { padding-inline-start: 1.4rem; }
+.build-document .build-citation {
+  padding-inline-start: 2em;
+  text-indent: -2em;
+}
 .member-profile .member-artwork { margin-block: 2rem; }
 .member-profile .member-artwork img {
   display: block;
