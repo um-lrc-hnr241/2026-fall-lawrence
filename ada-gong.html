@@ -6,7 +6,7 @@
   <title>Ada Gong | Logs of Lawrence</title>
   <link rel="stylesheet" href="styles.css?v=leather">
   <link rel="stylesheet" href="world.css?v=1">
-  <link rel="stylesheet" href="journey.css?v=1">
+  <link rel="stylesheet" href="journey.css?v=2">
   <script src="world.js?v=2" defer></script>
 </head>
 <body class="world-supplement member-profile">
@@ -26,18 +26,55 @@
       <div class="personal-columns">
         <section class="personal-panel" aria-labelledby="personal-builds">
           <h2 id="personal-builds">Personal Builds</h2>
-          <p>No builds posted yet.</p>
+          <details class="personal-build" data-pdf="builds/ada-gong/build-1.pdf">
+            <summary>Build 1 (Draft)</summary>
+            <p><a href="builds/ada-gong/build-1.pdf">Open Build 1 Draft PDF</a></p>
+            <div class="build-transcript"></div>
+          </details>
+          <details class="personal-build" data-pdf="builds/ada-gong/build-3.pdf">
+            <summary>Build 3</summary>
+            <p><a href="builds/ada-gong/build-3.pdf">Open Build 3 PDF</a></p>
+            <div class="build-transcript"></div>
+          </details>
+          <details class="personal-build" data-pdf="builds/ada-gong/build-4.pdf">
+            <summary>Build 4</summary>
+            <p><a href="builds/ada-gong/build-4.pdf">Open Build 4 PDF</a></p>
+            <div class="build-transcript"></div>
+          </details>
+          <details class="personal-build" data-pdf="builds/ada-gong/build-5.pdf">
+            <summary>Build 5</summary>
+            <p><a href="builds/ada-gong/build-5.pdf">Open Build 5 PDF</a></p>
+            <div class="build-transcript"></div>
+          </details>
         </section>
         <section class="personal-panel" aria-labelledby="personal-journal">
           <h2 id="personal-journal">Personal Journal</h2>
           <p>No journal entries posted yet.</p>
         </section>
       </div>
+      <section class="member-artwork" aria-labelledby="personal-artwork">
+        <h2 id="personal-artwork">Individual Artwork</h2>
+        <a href="images/ada-reflexivity.webp" data-reader="art-ada">
+          <img src="images/ada-reflexivity.webp" alt="A woman looks toward daylight as reflections repeat behind her inside a cave" loading="lazy">
+        </a>
+        <h3>Reflexivity</h3>
+        <p>AI-generated artwork by Ada Gong.</p>
+      </section>
       <p><a class="trail member-return" href="index.html#inside-the-cave">Return to the Cave</a></p>
     </div>
   </main>
   <footer class="site-footer">
     <p>Built by our group with help from an AI agent.</p>
   </footer>
+  <dialog class="world-reader" aria-labelledby="world-reader-title">
+    <div class="reader-bar">
+      <h2 id="world-reader-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div id="world-reader-body" class="reader-body"></div>
+  </dialog>
+  <template id="art-ada" data-title="Ada Gong’s AI Image · Reflexivity">
+    <img class="reader-art" src="images/ada-reflexivity.webp" alt="A woman looks toward daylight as reflections repeat behind her inside a cave">
+  </template>
 </body>
 </html>
