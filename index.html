@@ -145,16 +145,16 @@
         <section class="outpost build-outpost" aria-labelledby="outpost-title">
           <div class="outpost-heading"><h3 id="outpost-title">The Lawrence Outpost</h3><span>Team Builds</span></div>
           <div class="team-posters">
-            <article class="poster poster-pending">
+            <a class="poster" href="builds/build-2.pdf" data-reader="team-introduction">
               <span class="poster-kicker">Build 2</span>
               <strong>Team Introduction</strong>
-              <p>The original project has yet to be uploaded.</p>
-            </article>
+              <img src="images/build-2-preview.webp" alt="First page of the Team Introduction" width="418" height="540" loading="lazy">
+              <span>Read Build 2 <span aria-hidden="true">↗</span></span>
+            </a>
             <a class="poster" href="builds/build-6.pdf" data-reader="team-conclusion">
               <span class="poster-kicker">Build 6</span>
               <strong>Team Conclusion</strong>
               <img src="images/build-6-preview.webp" alt="First page of the Team Conclusion" width="417" height="540" loading="lazy">
-              <p>How the team’s readings changed its understanding of reflexivity and reconsolidation.</p>
               <span>Read Build 6 <span aria-hidden="true">↗</span></span>
             </a>
           </div>
@@ -225,6 +225,15 @@
     </div>
     <div id="world-reader-body" class="reader-body"></div>
   </dialog>
+
+  <template id="team-introduction" data-title="Team Introduction · Build 2">
+    <p><a href="builds/build-2.pdf">Open Build 2 PDF</a></p>
+    <details class="reader-build" data-pdf="builds/build-2.pdf">
+      <summary>Read the Build 2 transcript</summary>
+      <div class="build-transcript"></div>
+    </details>
+    <object class="reader-pdf" data="builds/build-2.pdf" type="application/pdf" aria-label="Build 2 PDF preview"></object>
+  </template>
 
   <template id="team-conclusion" data-title="Team Conclusion · Build 6">
     <p><a href="builds/build-6.pdf">Open Build 6 PDF</a></p>
