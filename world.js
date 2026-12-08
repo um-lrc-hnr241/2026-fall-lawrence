@@ -56,6 +56,47 @@ function enterEnvironment(focusHeading = false) {
   animation.onfinish = () => { if (walk?.animation === animation) walk = null; };
 }
 
+function animatePortraitDeparture(link) {
+  const photo = link.querySelector(".cave-wall-photo");
+  const bounds = photo.getBoundingClientRect();
+  const departure = document.createElement("div");
+  const stage = document.createElement("div");
+  const turn = document.createElement("div");
+  const back = document.createElement("div");
+  departure.className = "portrait-departure";
+  departure.setAttribute("aria-hidden", "true");
+  stage.className = "portrait-departure-stage";
+  turn.className = "portrait-departure-turn";
+  back.className = "portrait-departure-back";
+  back.textContent = link.textContent.trim();
+
+  const front = photo.cloneNode();
+  front.loading = "eager";
+  turn.append(front, back);
+  stage.append(turn);
+  departure.append(stage);
+  document.body.append(departure);
+
+  const duration = 1080;
+  const viewport = { left: "0px", top: "0px", width: "100vw", height: "100dvh" };
+  departure.animate([
+    { backgroundColor: "transparent" },
+    { backgroundColor: "#0d0907", offset: 0.73 },
+    { backgroundColor: "#0d0907" }
+  ], { duration, fill: "forwards" });
+  turn.animate([
+    { transform: "rotateY(0deg)" },
+    { transform: "rotateY(180deg)" }
+  ], { duration: 600, easing: "cubic-bezier(0.3, 0.15, 0.2, 1)", fill: "forwards" });
+  const zoom = stage.animate([
+    { left: `${bounds.left}px`, top: `${bounds.top}px`, width: `${bounds.width}px`, height: `${bounds.height}px`, opacity: 1, easing: "cubic-bezier(0.45, 0.05, 0.2, 1)" },
+    { ...viewport, opacity: 1, offset: 0.73 },
+    { ...viewport, opacity: 0 }
+  ], { duration, fill: "forwards" });
+  zoom.onfinish = () => { window.location.assign(link.href); };
+  return departure;
+}
+
 if (environments.length) {
   for (const link of document.querySelectorAll('a[href^="#"]')) {
     if (!environments.some((environment) => environment.id === link.hash.slice(1))) continue;
@@ -74,13 +115,7 @@ if (environments.length) {
   enterEnvironment();
 
   const chamber = document.querySelector(".flashlight-chamber");
-  const wall = chamber.querySelector(".cave-wall");
-  const portraits = wall.querySelectorAll(".cave-portrait");
-  for (const portrait of portraits) {
-    portrait.querySelector(".cave-portrait-back").inert = true;
-    portrait.querySelector(".cave-portrait-front").disabled = false;
-  }
-  wall.classList.add("is-interactive");
+  let departure;
   let beamFrame;
   let touchStart;
   let touchMoved = false;
@@ -105,19 +140,21 @@ if (environments.length) {
     aimFlashlight(clientX, clientY);
   });
   chamber.addEventListener("click", (event) => {
-    const portrait = event.target.closest(".cave-portrait");
-    if (!portrait) return;
+    const link = event.target.closest(".cave-portrait > a");
+    if (!link) return;
     if (touchMoved && event.detail > 0) {
       event.preventDefault();
       return;
     }
-    if (!event.target.closest("[data-portrait-turn]")) return;
-    const flipped = portrait.classList.toggle("is-flipped");
-    const front = portrait.querySelector(".cave-portrait-front");
-    const back = portrait.querySelector(".cave-portrait-back");
-    front.inert = flipped;
-    back.inert = !flipped;
-    (flipped ? back.querySelector("a") : front).focus({ preventScroll: true });
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        motionPreference.matches || !chamber.animate) return;
+    event.preventDefault();
+    if (!departure) departure = animatePortraitDeparture(link);
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    departure?.remove();
+    departure = null;
   });
   chamber.addEventListener("focusin", (event) => {
     const portrait = event.target.closest(".cave-portrait");

@@ -7,8 +7,8 @@
   <title>Logs of Lawrence</title>
   <link rel="preload" as="image" href="images/cave-threshold.webp">
   <link rel="stylesheet" href="world.css?v=1">
-  <link rel="stylesheet" href="journey.css?v=8">
-  <script src="world.js?v=5" defer></script>
+  <link rel="stylesheet" href="journey.css?v=9">
+  <script src="world.js?v=6" defer></script>
 </head>
 <body class="world journey">
   <a class="world-skip" href="#main">Skip to content</a>
@@ -32,79 +32,43 @@
 
     <section id="inside-the-cave" class="environment environment-inside flashlight-chamber" aria-labelledby="inside-title">
       <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
-      <h2 id="inside-title" class="chamber-instruction" tabindex="-1">Sweep the cave wall with your light. Tap or click a photo to turn it over.</h2>
+      <h2 id="inside-title" class="chamber-instruction" tabindex="-1">Sweep the cave wall with your light. Tap or click a photo to visit their page.</h2>
       <ul class="cave-wall" aria-label="Team members">
         <li class="cave-portrait">
-          <div class="cave-portrait-turn">
-            <button type="button" class="cave-portrait-face cave-portrait-front" disabled data-portrait-turn aria-label="Flip Ada Gong’s baby photo">
-              <img class="cave-wall-photo" src="images/portrait-ada.webp" alt="" width="220" height="156" loading="lazy">
-            </button>
-            <div class="cave-portrait-face cave-portrait-back">
-              <strong>Ada Gong</strong>
-              <a href="ada-gong.html" aria-label="View Ada Gong’s profile">View profile</a>
-              <button type="button" data-portrait-turn>Show photo</button>
-            </div>
-          </div>
+          <a href="ada-gong.html">
+            <img class="cave-wall-photo" src="images/portrait-ada.webp" alt="" width="220" height="156" loading="lazy">
+            <span class="cave-portrait-name">Ada Gong</span>
+          </a>
         </li>
         <li class="cave-portrait">
-          <div class="cave-portrait-turn">
-            <button type="button" class="cave-portrait-face cave-portrait-front" disabled data-portrait-turn aria-label="Flip Mia Cheng’s baby photo">
-              <img class="cave-wall-photo" src="images/portrait-mia.webp" alt="" width="220" height="156" loading="lazy">
-            </button>
-            <div class="cave-portrait-face cave-portrait-back">
-              <strong>Mia Cheng</strong>
-              <a href="mia-cheng.html" aria-label="View Mia Cheng’s profile">View profile</a>
-              <button type="button" data-portrait-turn>Show photo</button>
-            </div>
-          </div>
+          <a href="mia-cheng.html">
+            <img class="cave-wall-photo" src="images/portrait-mia.webp" alt="" width="220" height="156" loading="lazy">
+            <span class="cave-portrait-name">Mia Cheng</span>
+          </a>
         </li>
         <li class="cave-portrait">
-          <div class="cave-portrait-turn">
-            <button type="button" class="cave-portrait-face cave-portrait-front" disabled data-portrait-turn aria-label="Flip Kennedie Crawford’s baby photo">
-              <img class="cave-wall-photo" src="images/portrait-kennedie.webp" alt="" width="220" height="156" loading="lazy">
-            </button>
-            <div class="cave-portrait-face cave-portrait-back">
-              <strong>Kennedie Crawford</strong>
-              <a href="kennedie-crawford.html" aria-label="View Kennedie Crawford’s profile">View profile</a>
-              <button type="button" data-portrait-turn>Show photo</button>
-            </div>
-          </div>
+          <a href="kennedie-crawford.html">
+            <img class="cave-wall-photo" src="images/portrait-kennedie.webp" alt="" width="220" height="156" loading="lazy">
+            <span class="cave-portrait-name">Kennedie Crawford</span>
+          </a>
         </li>
         <li class="cave-portrait">
-          <div class="cave-portrait-turn">
-            <button type="button" class="cave-portrait-face cave-portrait-front" disabled data-portrait-turn aria-label="Flip Wilder Pritham’s baby photo">
-              <img class="cave-wall-photo" src="images/portrait-wilder.webp" alt="" width="220" height="156" loading="lazy">
-            </button>
-            <div class="cave-portrait-face cave-portrait-back">
-              <strong>Wilder Pritham</strong>
-              <a href="wilder-pritham.html" aria-label="View Wilder Pritham’s profile">View profile</a>
-              <button type="button" data-portrait-turn>Show photo</button>
-            </div>
-          </div>
+          <a href="wilder-pritham.html">
+            <img class="cave-wall-photo" src="images/portrait-wilder.webp" alt="" width="220" height="156" loading="lazy">
+            <span class="cave-portrait-name">Wilder Pritham</span>
+          </a>
         </li>
         <li class="cave-portrait">
-          <div class="cave-portrait-turn">
-            <button type="button" class="cave-portrait-face cave-portrait-front" disabled data-portrait-turn aria-label="Flip Morgan Duff’s baby photo">
-              <img class="cave-wall-photo" src="images/portrait-morgan.webp" alt="" width="220" height="156" loading="lazy">
-            </button>
-            <div class="cave-portrait-face cave-portrait-back">
-              <strong>Morgan Duff</strong>
-              <a href="morgan-duff.html" aria-label="View Morgan Duff’s profile">View profile</a>
-              <button type="button" data-portrait-turn>Show photo</button>
-            </div>
-          </div>
+          <a href="morgan-duff.html">
+            <img class="cave-wall-photo" src="images/portrait-morgan.webp" alt="" width="220" height="156" loading="lazy">
+            <span class="cave-portrait-name">Morgan Duff</span>
+          </a>
         </li>
         <li class="cave-portrait">
-          <div class="cave-portrait-turn">
-            <button type="button" class="cave-portrait-face cave-portrait-front" disabled data-portrait-turn aria-label="Flip Emma Banaie’s baby photo">
-              <img class="cave-wall-photo" src="images/portrait-emma.webp" alt="" width="220" height="156" loading="lazy">
-            </button>
-            <div class="cave-portrait-face cave-portrait-back">
-              <strong>Emma Banaie</strong>
-              <a href="emma-banaie.html" aria-label="View Emma Banaie’s profile">View profile</a>
-              <button type="button" data-portrait-turn>Show photo</button>
-            </div>
-          </div>
+          <a href="emma-banaie.html">
+            <img class="cave-wall-photo" src="images/portrait-emma.webp" alt="" width="220" height="156" loading="lazy">
+            <span class="cave-portrait-name">Emma Banaie</span>
+          </a>
         </li>
       </ul>
       <div class="flashlight-veil" aria-hidden="true"></div>
