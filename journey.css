@@ -33,11 +33,25 @@
 .flashlight-chamber {
   --beam-x: 44%;
   --beam-y: 38%;
+  --look-x: 0px;
+  --look-y: 0px;
   --beam-size: clamp(7.5rem, 18vw, 16rem);
   --shade: linear-gradient(0deg, #170e09a6, transparent 34%);
   display: grid;
   grid-template-rows: auto 1fr auto;
   padding: calc(var(--bar-height) + 1.35rem) clamp(0.8rem, 5vw, 5rem) 1.55rem;
+}
+.flashlight-chamber .environment-scene {
+  inset: -3%;
+  translate: calc(var(--look-x) * -0.3) calc(var(--look-y) * -0.3);
+}
+.cave-foreground {
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+  background: linear-gradient(#120b0785, #120b0785), var(--landscape) center / cover no-repeat;
+  mask-image: linear-gradient(90deg, #000 2%, transparent 19% 86%, #000 100%);
+  translate: calc(var(--look-x) * -1.25) calc(var(--look-y) * -1.25);
 }
 .chamber-instruction {
   z-index: 2;
@@ -49,29 +63,51 @@
   text-shadow: 0 1px 10px #000;
 }
 .cave-wall {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2,minmax(4.3rem,1fr));
-  align-items: center;
-  justify-items: center;
+  position: relative;
+  z-index: 0;
+  min-height: 26rem;
+  perspective: 760px;
   margin: 0;
-  padding: clamp(1.45rem, 8vh, 5rem) 0;
+  padding: 0;
   list-style: none;
   touch-action: none;
 }
-.cave-wall li:nth-child(3n + 1) { transform: translateY(30%); }
-.cave-wall li:nth-child(3n + 2) { transform: translateY(-24%); }
-.cave-wall li:nth-child(3n) { transform: translateY(13%); }
+.cave-portrait:nth-child(1) { --x: 21%; --y: 73%; --z: 84px; --angle: 17deg; --drift: -1.1; --lean: -5deg; }
+.cave-portrait:nth-child(2) { --x: 33%; --y: 24%; --z: -45px; --angle: 15deg; --drift: -0.67; --lean: 3deg; }
+.cave-portrait:nth-child(3) { --x: 82%; --y: 20%; --z: -194px; --angle: -18deg; --drift: -0.36; --lean: 2deg; }
+.cave-portrait:nth-child(4) { --x: 61%; --y: 47%; --z: -123px; --angle: -10deg; --drift: -0.48; --lean: -3deg; }
+.cave-portrait:nth-child(5) { --x: 73%; --y: 76%; --z: 60px; --angle: -19deg; --drift: -0.98; --lean: 4deg; }
+.cave-portrait:nth-child(6) { --x: 25%; --y: 48%; --z: -92px; --angle: 20deg; --drift: -0.57; --lean: -2deg; }
 .cave-portrait {
-  width: clamp(8.6rem, 21vw, 12.4rem);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(7.8rem, 16.5vw, 12.4rem);
   max-width: 100%;
+  transform:
+    translate3d(
+      calc(-50% + var(--look-x) * var(--drift)),
+      calc(-50% + var(--look-y) * var(--drift)),
+      var(--z)
+    )
+    rotateY(var(--angle)) rotateZ(var(--lean));
+}
+.cave-portrait::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 61% -13% -29%;
+  background: radial-gradient(ellipse, #020100dc, #07040291 35%, transparent 73%);
+  transform: translateX(calc(var(--look-x) * -0.23)) skewX(-11deg);
 }
 .cave-portrait > a {
+  position: relative;
   display: grid;
   gap: 0.3rem;
   color: #ffe8c2;
   text-align: center;
   text-decoration: none;
+  filter: drop-shadow(0.35rem 0.48rem 0.32rem #080302de);
 }
 .cave-portrait-name {
   font: 400 clamp(1rem, 2.1vw, 1.5rem)/1.12 var(--display);
@@ -329,10 +365,14 @@ details[data-pdf] > summary { color: var(--build-ink); }
   .journey .world-nav a { letter-spacing: 0.05em; }
 }
 @media (max-width: 43rem) {
-  .cave-wall { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(4rem,1fr)); }
-  .cave-wall li:nth-child(n) { transform: translateY(0); }
-  .cave-wall li:nth-child(2n) { transform: translateY(10%); }
-  .cave-portrait { width: clamp(7.9rem, 40vw, 10.75rem); }
+  .cave-wall { min-height: 23rem; perspective: 620px; }
+  .cave-portrait { width: clamp(7rem, 33vw, 10.75rem); }
+  .cave-portrait:nth-child(1) { --x: 27%; --y: 79%; --z: 54px; }
+  .cave-portrait:nth-child(2) { --x: 25%; --y: 16%; }
+  .cave-portrait:nth-child(3) { --x: 79%; --y: 26%; --z: -135px; }
+  .cave-portrait:nth-child(4) { --x: 81%; --y: 54%; }
+  .cave-portrait:nth-child(5) { --x: 73%; --y: 88%; --z: 43px; }
+  .cave-portrait:nth-child(6) { --x: 27%; --y: 45%; }
   .cave-wall-photo { height: clamp(3.5rem, 9svh, 5.6rem); }
   .stone-discovery { grid-template-columns: minmax(0,1fr); max-width: 32rem; gap: 0.85rem; }
   .stone-discovery .station-image { order: 0; }
@@ -348,6 +388,7 @@ details[data-pdf] > summary { color: var(--build-ink); }
   .station-path .trail { font-size: 0.71rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .flashlight-chamber { --look-x: 0px !important; --look-y: 0px !important; }
   .flashlight-veil { background: #06040290; }
-  .cave-portrait { position: relative; z-index: 2; }
+  .cave-wall { z-index: 2; }
 }

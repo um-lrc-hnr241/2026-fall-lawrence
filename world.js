@@ -119,25 +119,32 @@ if (environments.length) {
   let beamFrame;
   let touchStart;
   let touchMoved = false;
-  function aimFlashlight(clientX, clientY) {
+  function aimFlashlight(clientX, clientY, lookAround = false) {
     cancelAnimationFrame(beamFrame);
     beamFrame = requestAnimationFrame(() => {
       const bounds = chamber.getBoundingClientRect();
-      chamber.style.setProperty("--beam-x", `${clientX - bounds.left}px`);
-      chamber.style.setProperty("--beam-y", `${clientY - bounds.top}px`);
+      const x = clientX - bounds.left;
+      const y = clientY - bounds.top;
+      chamber.style.setProperty("--beam-x", `${x}px`);
+      chamber.style.setProperty("--beam-y", `${y}px`);
+      if (lookAround && !motionPreference.matches) {
+        const maxDrift = Math.min(bounds.width * 0.027, 38);
+        chamber.style.setProperty("--look-x", `${(x / bounds.width - 0.5) * maxDrift * 2}px`);
+        chamber.style.setProperty("--look-y", `${(y / bounds.height - 0.5) * maxDrift}px`);
+      }
     });
   }
   chamber.addEventListener("pointerdown", ({ clientX, clientY, pointerType }) => {
     touchMoved = false;
     touchStart = pointerType === "touch" ? { x: clientX, y: clientY } : null;
-    aimFlashlight(clientX, clientY);
+    aimFlashlight(clientX, clientY, true);
   });
   chamber.addEventListener("pointermove", ({ clientX, clientY, pointerType }) => {
     if (pointerType === "touch" && touchStart &&
         Math.hypot(clientX - touchStart.x, clientY - touchStart.y) > 10) {
       touchMoved = true;
     }
-    aimFlashlight(clientX, clientY);
+    aimFlashlight(clientX, clientY, true);
   });
   chamber.addEventListener("click", (event) => {
     const link = event.target.closest(".cave-portrait > a");
