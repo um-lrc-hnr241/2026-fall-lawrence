@@ -62,31 +62,73 @@
 .cave-wall li:nth-child(3n + 1) { transform: translateY(30%); }
 .cave-wall li:nth-child(3n + 2) { transform: translateY(-24%); }
 .cave-wall li:nth-child(3n) { transform: translateY(13%); }
-.cave-wall a {
+.cave-portrait {
+  width: clamp(7.75rem, 18vw, 10.5rem);
+  max-width: 100%;
+  perspective: 700px;
+}
+.cave-portrait-turn {
+  display: grid;
+}
+.cave-wall.is-interactive .cave-portrait-turn {
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.3, 0.15, 0.2, 1);
+}
+.cave-portrait-face {
+  min-width: 0;
+  min-height: 6.4rem;
+  border: 0.42rem ridge #5d3927;
+  background: #f1e3c3;
+  box-shadow: inset 0 0 0 1px #b48a50, 0 0.35rem 0.9rem #0b0706b8;
+}
+.cave-wall.is-interactive .cave-portrait-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.cave-portrait-front {
   display: grid;
   place-items: center;
-  gap: 0.4rem;
-  height: auto;
-  min-height: 2.75rem;
-  padding: 0.45rem;
-  color: #ffe5b6;
-  font: 400 clamp(1.05rem, 3.05vw, 2.8rem)/1.08 var(--display);
-  letter-spacing: 0.02em;
-  text-shadow: 1px 2px 1px #20100b, -1px -1px 1px #f0ba7f49;
-  text-decoration: none;
-  text-align: center;
+  width: 100%;
+  padding: 0.38rem;
+  cursor: pointer;
 }
 .cave-wall-photo {
   display: block;
-  width: auto;
-  height: clamp(3rem, 10svh, 5.5rem);
-  max-width: 100%;
+  width: 100%;
+  height: clamp(3.25rem, 10svh, 5.5rem);
   object-fit: cover;
-  border: 2px solid #896746;
-  box-shadow: 0 0.3rem 0.8rem #0c0806b0;
+  border: 1px solid #927049;
+  filter: sepia(0.22);
 }
-.cave-wall a:hover { color: #fff5da; text-shadow: 0 0 12px #ffc47e; }
-.cave-wall a:is(:hover,:focus-visible) .cave-wall-photo { border-color: #e6bc81; }
+.cave-portrait-back {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.3rem;
+  padding: 0.38rem;
+  color: #352015;
+  text-align: center;
+}
+.cave-wall.is-interactive .cave-portrait-back,
+.cave-portrait.is-flipped .cave-portrait-turn { transform: rotateY(180deg); }
+.cave-portrait-back strong {
+  font: 400 clamp(1rem, 2vw, 1.35rem)/1.05 var(--display);
+}
+.cave-portrait-back :is(a, button) {
+  color: #653718;
+  font: 0.8rem/1.3 var(--serif);
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+.cave-portrait-back button {
+  border: 0;
+  padding: 0.12rem;
+  background: transparent;
+  cursor: pointer;
+}
+.cave-wall:not(.is-interactive) .cave-portrait-back button { display: none; }
+.cave-portrait-front:is(:hover,:focus-visible) { border-color: #a47649; }
+.cave-portrait-back :is(a,button):focus-visible { outline: 2px solid #653718; outline-offset: 2px; }
 .flashlight-veil {
   pointer-events: none;
   position: absolute;
@@ -302,8 +344,8 @@ details[data-pdf] > summary { color: var(--build-ink); }
   .cave-wall { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(4rem,1fr)); }
   .cave-wall li:nth-child(n) { transform: translateY(0); }
   .cave-wall li:nth-child(2n) { transform: translateY(10%); }
-  .cave-wall a { font-size: clamp(1.05rem, 4.6vw, 1.6rem); }
-  .cave-wall-photo { height: clamp(2.4rem, 8svh, 3.9rem); }
+  .cave-portrait { width: clamp(7.45rem, 34vw, 10rem); }
+  .cave-wall-photo { height: clamp(3rem, 8svh, 4.6rem); }
   .stone-discovery { grid-template-columns: minmax(0,1fr); max-width: 32rem; gap: 0.85rem; }
   .stone-discovery .station-image { order: 0; }
   .station-image img { max-height: 31svh; }
@@ -319,5 +361,5 @@ details[data-pdf] > summary { color: var(--build-ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   .flashlight-veil { background: #06040290; }
-  .cave-wall a { position: relative; z-index: 2; }
+  .cave-portrait { position: relative; z-index: 2; }
 }

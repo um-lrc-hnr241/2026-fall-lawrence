@@ -74,6 +74,13 @@ if (environments.length) {
   enterEnvironment();
 
   const chamber = document.querySelector(".flashlight-chamber");
+  const wall = chamber.querySelector(".cave-wall");
+  const portraits = wall.querySelectorAll(".cave-portrait");
+  for (const portrait of portraits) {
+    portrait.querySelector(".cave-portrait-back").inert = true;
+    portrait.querySelector(".cave-portrait-front").disabled = false;
+  }
+  wall.classList.add("is-interactive");
   let beamFrame;
   let touchStart;
   let touchMoved = false;
@@ -98,12 +105,24 @@ if (environments.length) {
     aimFlashlight(clientX, clientY);
   });
   chamber.addEventListener("click", (event) => {
-    if (touchMoved && event.detail > 0 && event.target.closest(".cave-wall a")) event.preventDefault();
+    const portrait = event.target.closest(".cave-portrait");
+    if (!portrait) return;
+    if (touchMoved && event.detail > 0) {
+      event.preventDefault();
+      return;
+    }
+    if (!event.target.closest("[data-portrait-turn]")) return;
+    const flipped = portrait.classList.toggle("is-flipped");
+    const front = portrait.querySelector(".cave-portrait-front");
+    const back = portrait.querySelector(".cave-portrait-back");
+    front.inert = flipped;
+    back.inert = !flipped;
+    (flipped ? back.querySelector("a") : front).focus({ preventScroll: true });
   });
   chamber.addEventListener("focusin", (event) => {
-    const link = event.target.closest(".cave-wall a");
-    if (!link) return;
-    const bounds = link.getBoundingClientRect();
+    const portrait = event.target.closest(".cave-portrait");
+    if (!portrait) return;
+    const bounds = portrait.getBoundingClientRect();
     aimFlashlight(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
   });
 }
