@@ -294,6 +294,24 @@
 .member-profile .personal-panel,
 .member-profile .personal-panel h2 { color: var(--build-ink); }
 .member-profile .personal-panel a { color: #713d1c; }
+.personal-journal-text {
+  max-width: 74ch;
+  font: 700 1.05rem/1.65 var(--serif);
+  overflow-wrap: anywhere;
+}
+.personal-journal-text :is(h3,h4) {
+  margin: 1.25rem 0 0.45rem;
+  color: inherit;
+  font: 700 1.14em/1.35 var(--serif);
+}
+.personal-journal-text h4 { margin-top: 0.8rem; font-size: 1em; }
+.personal-journal-text p { margin: 0 0 0.85rem; }
+.personal-journal-text ul { margin-block: 0.35rem 0.85rem; padding-inline-start: 1.55rem; }
+.personal-journal-text li { margin-block: 0.25rem; }
+.journal-marker-disc { list-style-type: disc; }
+.journal-marker-circle { list-style-type: circle; }
+.journal-marker-square { list-style-type: square; }
+.journal-marker-dash::marker { content: "–  "; }
 .member-profile .personal-build { border-block-end: 1px solid #93704780; padding: 0.65rem 0; }
 .member-profile .personal-build summary { min-height: 2.75rem; cursor: pointer; }
 .team-builds :is(h1,h2,h3),
