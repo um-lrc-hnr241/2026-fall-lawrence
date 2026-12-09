@@ -7,8 +7,8 @@
   <title>Logs of Lawrence</title>
   <link rel="preload" as="image" href="images/cave-threshold.webp">
   <link rel="stylesheet" href="world.css?v=1">
-  <link rel="stylesheet" href="journey.css?v=12">
-  <script src="world.js?v=7" defer></script>
+  <link rel="stylesheet" href="journey.css?v=13">
+  <script src="world.js?v=8" defer></script>
 </head>
 <body class="world journey">
   <a class="world-skip" href="#main">Skip to content</a>
@@ -30,51 +30,55 @@
       </div>
     </section>
 
-    <section id="inside-the-cave" class="environment environment-inside flashlight-chamber" aria-labelledby="inside-title">
-      <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>
+    <section id="inside-the-cave" class="environment environment-inside flashlight-chamber central-chamber" aria-labelledby="inside-title">
+      <div class="environment-scene" aria-hidden="true"></div>
       <div class="cave-foreground" aria-hidden="true"></div>
-      <h2 id="inside-title" class="chamber-instruction" tabindex="-1">Sweep the cave wall with your light. Tap or click a photo to visit their page.</h2>
-      <ul class="cave-wall" aria-label="Team members">
-        <li class="cave-portrait">
-          <a href="ada-gong.html">
-            <img class="cave-wall-photo" src="images/portrait-ada.webp" alt="" width="220" height="156" loading="lazy">
-            <span class="cave-portrait-name">Ada Gong</span>
+      <div class="chamber-instruction">
+        <h2 id="inside-title" tabindex="-1">Central Chamber</h2>
+        <p>Six perspectives. Six journeys. Explore the minds behind our work.</p>
+      </div>
+      <ul class="chamber-paths" aria-label="Member cave pathways">
+        <li class="cave-opening">
+          <a href="mia-cheng.html" data-cave-target="cave-mia-cheng">
+            <span>Mia Cheng</span>
           </a>
         </li>
-        <li class="cave-portrait">
-          <a href="mia-cheng.html">
-            <img class="cave-wall-photo" src="images/portrait-mia.webp" alt="" width="220" height="156" loading="lazy">
-            <span class="cave-portrait-name">Mia Cheng</span>
+        <li class="cave-opening">
+          <a href="morgan-duff.html" data-cave-target="cave-morgan-duff">
+            <span>Morgan Duff</span>
           </a>
         </li>
-        <li class="cave-portrait">
-          <a href="kennedie-crawford.html">
-            <img class="cave-wall-photo" src="images/portrait-kennedie.webp" alt="" width="220" height="156" loading="lazy">
-            <span class="cave-portrait-name">Kennedie Crawford</span>
+        <li class="cave-opening">
+          <a href="ada-gong.html" data-cave-target="cave-ada-gong">
+            <span>Ada Gong</span>
           </a>
         </li>
-        <li class="cave-portrait">
-          <a href="wilder-pritham.html">
-            <img class="cave-wall-photo" src="images/portrait-wilder.webp" alt="" width="220" height="156" loading="lazy">
-            <span class="cave-portrait-name">Wilder Pritham</span>
+        <li class="cave-opening">
+          <a href="kennedie-crawford.html" data-cave-target="cave-kennedie-crawford">
+            <span>Kennedie Crawford</span>
           </a>
         </li>
-        <li class="cave-portrait">
-          <a href="morgan-duff.html">
-            <img class="cave-wall-photo" src="images/portrait-morgan.webp" alt="" width="220" height="156" loading="lazy">
-            <span class="cave-portrait-name">Morgan Duff</span>
+        <li class="cave-opening">
+          <a href="wilder-pritham.html" data-cave-target="cave-wilder-pritham">
+            <span>Wilder Pritham</span>
           </a>
         </li>
-        <li class="cave-portrait">
-          <a href="emma-banaie.html">
-            <img class="cave-wall-photo" src="images/portrait-emma.webp" alt="" width="220" height="156" loading="lazy">
-            <span class="cave-portrait-name">Emma Banaie</span>
+        <li class="cave-opening">
+          <a href="emma-banaie.html" data-cave-target="cave-emma-banaie">
+            <span>Emma Banaie</span>
           </a>
         </li>
       </ul>
       <div class="flashlight-veil" aria-hidden="true"></div>
       <div class="chamber-exit"><a class="trail" href="#explore-the-cave">Explore the Cave <span aria-hidden="true">↗</span></a></div>
     </section>
+
+    <section id="cave-mia-cheng" class="environment member-cave cave-room-mia" aria-labelledby="cave-title-mia-cheng" data-section="inside-the-cave" data-profile="mia-cheng.html" hidden></section>
+    <section id="cave-morgan-duff" class="environment member-cave cave-room-morgan" aria-labelledby="cave-title-morgan-duff" data-section="inside-the-cave" data-profile="morgan-duff.html" hidden></section>
+    <section id="cave-ada-gong" class="environment member-cave cave-room-ada" aria-labelledby="cave-title-ada-gong" data-section="inside-the-cave" data-profile="ada-gong.html" hidden></section>
+    <section id="cave-kennedie-crawford" class="environment member-cave cave-room-kennedie" aria-labelledby="cave-title-kennedie-crawford" data-section="inside-the-cave" data-profile="kennedie-crawford.html" hidden></section>
+    <section id="cave-wilder-pritham" class="environment member-cave cave-room-wilder" aria-labelledby="cave-title-wilder-pritham" data-section="inside-the-cave" data-profile="wilder-pritham.html" hidden></section>
+    <section id="cave-emma-banaie" class="environment member-cave cave-room-emma" aria-labelledby="cave-title-emma-banaie" data-section="inside-the-cave" data-profile="emma-banaie.html" hidden></section>
 
     <section id="explore-the-cave" class="environment environment-reading station-1" aria-labelledby="station-title-1" data-section="explore-the-cave">
       <div class="environment-scene" aria-hidden="true"><i class="scene-effect"></i></div>

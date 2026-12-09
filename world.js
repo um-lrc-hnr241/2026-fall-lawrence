@@ -5,6 +5,7 @@ const reader = document.querySelector(".world-reader");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 let activeEnvironment;
 let walk;
+let travelRequest = 0;
 
 function showEnvironment(next, focusHeading) {
   if (reader?.open) reader.close();
@@ -17,105 +18,124 @@ function showEnvironment(next, focusHeading) {
   activeEnvironment = next;
   window.scrollTo(0, 0);
   if (focusHeading) {
-    document.getElementById(next.getAttribute("aria-labelledby")).focus({ preventScroll: true });
+    document.getElementById(next.getAttribute("aria-labelledby"))?.focus({ preventScroll: true });
   }
 }
 
-function enterEnvironment(focusHeading = false) {
+async function loadMemberCave(cave) {
+  const response = await fetch(cave.dataset.profile);
+  if (!response.ok) throw new Error("Member cave unavailable");
+  const profile = new DOMParser().parseFromString(await response.text(), "text/html");
+  const room = profile.getElementById(cave.id);
+  if (!room?.classList.contains("member-cave")) throw new Error("Member cave layout unavailable");
+
+  for (const id of ["personal-builds", "personal-journal", "personal-artwork"]) {
+    const heading = room.querySelector(`#${id}`);
+    if (!heading) continue;
+    heading.id = `${cave.id}-${id}`;
+    room.querySelector(`[aria-labelledby="${id}"]`)?.setAttribute("aria-labelledby", heading.id);
+  }
+
+  const imageUrl = getComputedStyle(cave).getPropertyValue("--landscape").trim().match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+  if (imageUrl) {
+    const backdrop = new Image();
+    backdrop.src = imageUrl;
+  }
+
+  cave.replaceChildren(...room.childNodes);
+  cave.dataset.loaded = "true";
+}
+
+async function enterEnvironment(focusHeading = false, entrance) {
+  const ticket = ++travelRequest;
   const destination = window.location.hash.slice(1);
   const next = environments.find((scene) => scene.id === destination) || environments[0];
   if (walk) {
     clearTimeout(walk.swap);
     walk.animation.cancel();
+    for (const animation of walk.approach) animation.cancel();
     walk = null;
   }
   if (next === activeEnvironment) return;
+  if (next.dataset.profile && !next.dataset.loaded) {
+    try {
+      await loadMemberCave(next);
+    } catch {
+      if (ticket === travelRequest) window.location.assign(next.dataset.profile);
+      return;
+    }
+    if (ticket !== travelRequest) return;
+  }
   if (!activeEnvironment || motionPreference.matches || !corridor.animate) {
     showEnvironment(next, focusHeading);
     return;
   }
 
-  const direction = environments.indexOf(next) > environments.indexOf(activeEnvironment) ? 1 : -1;
+  const branching = next.matches(".member-cave") || activeEnvironment.matches(".member-cave");
+  const enteringChamber = next.matches(".central-chamber");
   const light = next.id === "beyond-the-cave" ? 1.8
     : next.id === "toward-the-light" || next.id === "reading-stop-lucretius" ? 1.24 : 0.66;
+  const duration = branching ? 1050 : 870;
+  const swing = entrance ? (entrance.left + entrance.width / 2 - innerWidth / 2) * 0.56 : 0;
+  const rise = entrance ? (entrance.top + entrance.height / 2 - innerHeight / 2) * 0.34 : 0;
+  const path = (amount, depth) => `perspective(850px) translate3d(${swing * amount}px, ${rise * amount}px, ${depth}px)`;
+  const approach = entrance ? [...activeEnvironment.querySelectorAll(".environment-scene, .chamber-paths")].map((layer) => {
+    const bounds = layer.getBoundingClientRect();
+    const origin = `${entrance.left + entrance.width / 2 - bounds.left}px ${entrance.top + entrance.height / 2 - bounds.top}px`;
+    return layer.animate([
+      { transformOrigin: origin, transform: "scale(1)" },
+      { transformOrigin: origin, transform: `translate(${-swing * 0.58}px, ${-rise * 0.58}px) scale(1.32)` }
+    ], { duration: 480, easing: "cubic-bezier(0.48, 0, 0.68, 1)", fill: "forwards" });
+  }) : [];
   const animation = corridor.animate([
-    { opacity: 0, transform: 'scale(1.02)', filter: 'brightness(0.48) blur(0px)' },
-    { opacity: 1, transform: `translate(${-0.8 * direction}%, 0.7%) scale(${1.08 + direction * 0.04})`, filter: 'brightness(0.52) blur(1px)', offset: 0.27 },
-    { opacity: 1, transform: `translate(${0.7 * direction}%, -0.5%) scale(${1.13 + direction * 0.04})`, filter: 'brightness(0.62) blur(2px)', offset: 0.48 },
-    { opacity: 0.63, transform: `translate(${-0.45 * direction}%, 0.55%) scale(${1.17 + direction * 0.045})`, filter: `brightness(${light}) blur(1px)`, offset: 0.73 },
-    { opacity: 0, transform: `scale(${1.21 + direction * 0.045})`, filter: `brightness(${light}) blur(0px)` }
-  ], { duration: 960, easing: 'linear' });
+    { opacity: 0, transform: path(1, 28), filter: "brightness(0.35)" },
+    { opacity: 1, transform: path(0.45, 74), filter: "brightness(0.42)", offset: 0.32 },
+    { opacity: 1, transform: path(0.1, branching ? 127 : 105), filter: "brightness(0.60)", offset: 0.55 },
+    { opacity: 0.35, transform: path(0, branching ? 185 : 135), filter: `brightness(${light})`, offset: 0.82 },
+    { opacity: 0, transform: path(0, branching ? 212 : 149), filter: `brightness(${light})` }
+  ], { duration, easing: "cubic-bezier(0.42, 0, 0.28, 1)" });
   const swap = setTimeout(() => {
     showEnvironment(next, focusHeading);
-    next.querySelector(".environment-scene").animate([
-      { opacity: 0.74, transform: "scale(1.06)" },
-      { opacity: 1, transform: "scale(1)" }
-    ], { duration: 570, easing: "ease-out" });
-  }, 350);
-  walk = { animation, swap };
+    for (const animation of approach) animation.cancel();
+    if (!enteringChamber) {
+      next.querySelector(".environment-scene")?.animate([
+        { opacity: 0.8, transform: "scale(1.095)" },
+        { opacity: 1, transform: "scale(1)" }
+      ], { duration: 570, easing: "ease-out" });
+    }
+    next.querySelector(".member-cave-content")?.animate([
+      { opacity: 0, transform: "perspective(900px) translateZ(-52px)" },
+      { opacity: 1, transform: "perspective(900px) translateZ(0)" }
+    ], { duration: 510, easing: "ease-out" });
+  }, Math.round(duration * 0.47));
+  walk = { animation, approach, swap };
   animation.onfinish = () => { if (walk?.animation === animation) walk = null; };
 }
 
-function animatePortraitDeparture(link) {
-  const photo = link.querySelector(".cave-wall-photo");
-  const bounds = photo.getBoundingClientRect();
-  const departure = document.createElement("div");
-  const stage = document.createElement("div");
-  const turn = document.createElement("div");
-  const back = document.createElement("div");
-  departure.className = "portrait-departure";
-  departure.setAttribute("aria-hidden", "true");
-  stage.className = "portrait-departure-stage";
-  turn.className = "portrait-departure-turn";
-  back.className = "portrait-departure-back";
-  back.textContent = link.textContent.trim();
-
-  const front = photo.cloneNode();
-  front.loading = "eager";
-  turn.append(front, back);
-  stage.append(turn);
-  departure.append(stage);
-  document.body.append(departure);
-
-  const duration = 1080;
-  const viewport = { left: "0px", top: "0px", width: "100vw", height: "100dvh" };
-  departure.animate([
-    { backgroundColor: "transparent" },
-    { backgroundColor: "#0d0907", offset: 0.73 },
-    { backgroundColor: "#0d0907" }
-  ], { duration, fill: "forwards" });
-  turn.animate([
-    { transform: "rotateY(0deg)" },
-    { transform: "rotateY(180deg)" }
-  ], { duration: 600, easing: "cubic-bezier(0.3, 0.15, 0.2, 1)", fill: "forwards" });
-  const zoom = stage.animate([
-    { left: `${bounds.left}px`, top: `${bounds.top}px`, width: `${bounds.width}px`, height: `${bounds.height}px`, opacity: 1, easing: "cubic-bezier(0.45, 0.05, 0.2, 1)" },
-    { ...viewport, opacity: 1, offset: 0.73 },
-    { ...viewport, opacity: 0 }
-  ], { duration, fill: "forwards" });
-  zoom.onfinish = () => { window.location.assign(link.href); };
-  return departure;
+function isModifiedClick(event) {
+  return event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
 }
 
 if (environments.length) {
-  for (const link of document.querySelectorAll('a[href^="#"]')) {
-    if (!environments.some((environment) => environment.id === link.hash.slice(1))) continue;
-    link.addEventListener("click", (event) => {
-      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (window.location.hash !== link.hash) {
-        window.history.pushState(null, "", link.hash);
-        enterEnvironment(true);
-      } else if (activeEnvironment?.id === link.hash.slice(1)) {
-        window.scrollTo(0, 0);
-      }
-    });
-  }
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || isModifiedClick(event)) return;
+    const link = event.target.closest("a[data-cave-target], a[href^='#']");
+    const destination = link?.dataset.caveTarget || link?.hash.slice(1);
+    if (!environments.some((scene) => scene.id === destination)) return;
+    event.preventDefault();
+    const hash = `#${destination}`;
+    if (window.location.hash !== hash) {
+      const entrance = link.closest(".cave-opening")?.getBoundingClientRect();
+      window.history.pushState(null, "", hash);
+      enterEnvironment(true, entrance);
+    } else if (activeEnvironment?.id === destination) {
+      window.scrollTo(0, 0);
+    }
+  });
   window.addEventListener("hashchange", () => enterEnvironment(true));
   enterEnvironment();
 
   const chamber = document.querySelector(".flashlight-chamber");
-  let departure;
   let beamFrame;
   let touchStart;
   let touchMoved = false;
@@ -147,26 +167,12 @@ if (environments.length) {
     aimFlashlight(clientX, clientY, true);
   });
   chamber.addEventListener("click", (event) => {
-    const link = event.target.closest(".cave-portrait > a");
-    if (!link) return;
-    if (touchMoved && event.detail > 0) {
-      event.preventDefault();
-      return;
-    }
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-        motionPreference.matches || !chamber.animate) return;
-    event.preventDefault();
-    if (!departure) departure = animatePortraitDeparture(link);
-  });
-  window.addEventListener("pageshow", (event) => {
-    if (!event.persisted) return;
-    departure?.remove();
-    departure = null;
+    if (touchMoved && event.detail > 0 && event.target.closest(".cave-opening a")) event.preventDefault();
   });
   chamber.addEventListener("focusin", (event) => {
-    const portrait = event.target.closest(".cave-portrait");
-    if (!portrait) return;
-    const bounds = portrait.getBoundingClientRect();
+    const entrance = event.target.closest(".cave-opening");
+    if (!entrance) return;
+    const bounds = entrance.getBoundingClientRect();
     aimFlashlight(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
   });
 }
@@ -198,18 +204,18 @@ document.addEventListener("toggle", (event) => {
 if (typeof reader?.showModal === "function") {
   const readerTitle = document.querySelector("#world-reader-title");
   const readerBody = document.querySelector("#world-reader-body");
-  for (const link of document.querySelectorAll("[data-reader]")) {
-    link.addEventListener("click", (event) => {
-      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const template = document.getElementById(link.dataset.reader);
-      if (!template) return;
-      event.preventDefault();
-      readerTitle.textContent = template.dataset.title;
-      readerBody.replaceChildren(template.content.cloneNode(true));
-      reader.classList.toggle("build-reader", Boolean(readerBody.querySelector("details[data-pdf]")));
-      reader.showModal();
-      readerBody.scrollTop = 0;
-    });
-  }
+  document.addEventListener("click", (event) => {
+    if (isModifiedClick(event)) return;
+    const link = event.target.closest("[data-reader]");
+    if (!link) return;
+    const template = document.getElementById(link.dataset.reader);
+    if (!template) return;
+    event.preventDefault();
+    readerTitle.textContent = template.dataset.title;
+    readerBody.replaceChildren(template.content.cloneNode(true));
+    reader.classList.toggle("build-reader", Boolean(readerBody.querySelector("details[data-pdf]")));
+    reader.showModal();
+    readerBody.scrollTop = 0;
+  });
   reader.addEventListener("close", () => { if (!reader.open) readerBody.replaceChildren(); });
 }

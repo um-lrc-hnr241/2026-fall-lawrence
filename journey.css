@@ -30,139 +30,277 @@
 }
 .threshold-enter { background: #251b13af; }
 
-.flashlight-chamber {
-  --beam-x: 44%;
-  --beam-y: 38%;
+.central-chamber {
+  --landscape: url("images/cave-central.webp");
+  --ground: #140d09;
+  --beam-x: 48%;
+  --beam-y: 66%;
+  --beam-size: clamp(8rem, 22vw, 22rem);
   --look-x: 0px;
   --look-y: 0px;
-  --beam-size: clamp(7.5rem, 18vw, 16rem);
-  --shade: linear-gradient(0deg, #170e09a6, transparent 34%);
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: calc(var(--bar-height) + 1.35rem) clamp(0.8rem, 5vw, 5rem) 1.55rem;
+  --shade: linear-gradient(#080504b8, #160d0700 37%, #0d080407 68%, #070504bd);
+  min-height: max(100svh, 39rem);
 }
-.flashlight-chamber .environment-scene {
-  inset: -3%;
-  translate: calc(var(--look-x) * -0.3) calc(var(--look-y) * -0.3);
+.central-chamber .environment-scene,
+.cave-foreground {
+  inset: 0;
+  background-size: 100% 100%;
 }
 .cave-foreground {
   position: absolute;
-  inset: -8%;
   pointer-events: none;
-  background: linear-gradient(#120b0785, #120b0785), var(--landscape) center / cover no-repeat;
-  mask-image: linear-gradient(90deg, #000 2%, transparent 19% 86%, #000 100%);
-  translate: calc(var(--look-x) * -1.25) calc(var(--look-y) * -1.25);
+  background-image: linear-gradient(#180e0877, #180e0877), var(--landscape);
+  mask-image: linear-gradient(90deg, #000 0, transparent 12% 91%, #000);
+  translate: calc(var(--look-x) * -0.32) calc(var(--look-y) * -0.26);
 }
 .chamber-instruction {
-  z-index: 2;
-  justify-self: center;
-  margin: 0;
-  color: #f4deba;
-  font: 400 clamp(0.95rem, 2vw, 1.3rem)/1.25 var(--serif);
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--bar-height) + clamp(0.6rem, 3svh, 2.4rem)) 0.8rem auto;
+  color: #ffebcb;
   text-align: center;
-  text-shadow: 0 1px 10px #000;
+  text-shadow: 0 3px 15px #0d0704, 0 1px 4px #000;
 }
-.cave-wall {
-  position: relative;
-  z-index: 0;
-  min-height: 26rem;
-  perspective: 760px;
+.chamber-instruction h2 {
+  margin: 0;
+  font: 400 clamp(2rem, min(6vw, 6.3svh), 5.3rem)/1 var(--display);
+}
+.chamber-instruction p {
+  margin: 0.45rem auto 0;
+  max-width: 43rem;
+  font: clamp(0.93rem, 2.2vw, 1.24rem)/1.25 var(--serif);
+}
+.chamber-paths {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  touch-action: none;
+  perspective: 1000px;
+  pointer-events: none;
 }
-.cave-portrait:nth-child(1) { --x: 21%; --y: 73%; --z: 84px; --angle: 17deg; --drift: -1.1; --lean: -5deg; }
-.cave-portrait:nth-child(2) { --x: 33%; --y: 24%; --z: -45px; --angle: 15deg; --drift: -0.67; --lean: 3deg; }
-.cave-portrait:nth-child(3) { --x: 82%; --y: 20%; --z: -194px; --angle: -18deg; --drift: -0.36; --lean: 2deg; }
-.cave-portrait:nth-child(4) { --x: 61%; --y: 47%; --z: -123px; --angle: -10deg; --drift: -0.48; --lean: -3deg; }
-.cave-portrait:nth-child(5) { --x: 73%; --y: 76%; --z: 60px; --angle: -19deg; --drift: -0.98; --lean: 4deg; }
-.cave-portrait:nth-child(6) { --x: 25%; --y: 48%; --z: -92px; --angle: 20deg; --drift: -0.57; --lean: -2deg; }
-.cave-portrait {
+.cave-opening:nth-child(1) { --x: 19.5%; --y: 29.1%; --w: 12%; --h: 13%; --pitch: -9deg; --drift: -0.1; }
+.cave-opening:nth-child(2) { --x: 52%; --y: 31.8%; --w: 13%; --h: 12%; --pitch: 4deg; --drift: -0.06; }
+.cave-opening:nth-child(3) { --x: 82.4%; --y: 34.6%; --w: 12%; --h: 12%; --pitch: 10deg; --drift: -0.08; }
+.cave-opening:nth-child(4) { --x: 20.3%; --y: 61.7%; --w: 23%; --h: 25%; --pitch: -12deg; --drift: -0.3; }
+.cave-opening:nth-child(5) { --x: 54.3%; --y: 61.1%; --w: 21%; --h: 25%; --pitch: 5deg; --drift: -0.28; }
+.cave-opening:nth-child(6) { --x: 83.7%; --y: 63%; --w: 18%; --h: 19%; --pitch: 13deg; --drift: -0.23; }
+.cave-opening {
   position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: clamp(7.8rem, 16.5vw, 12.4rem);
-  max-width: 100%;
-  transform:
-    translate3d(
-      calc(-50% + var(--look-x) * var(--drift)),
-      calc(-50% + var(--look-y) * var(--drift)),
-      var(--z)
-    )
-    rotateY(var(--angle)) rotateZ(var(--lean));
+  inset: var(--y) auto auto var(--x);
+  width: var(--w);
+  height: var(--h);
+  translate: calc(-50% + var(--look-x) * var(--drift)) calc(-50% + var(--look-y) * var(--drift));
+  pointer-events: auto;
 }
-.cave-portrait::before {
+.cave-opening a {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 49% 50% 9% 12% / 58% 60% 8% 9%;
+  color: #f9ddb0;
+  text-decoration: none;
+  outline-offset: 5px;
+  isolation: isolate;
+}
+.cave-opening a::before {
   content: "";
   position: absolute;
-  pointer-events: none;
-  inset: 61% -13% -29%;
-  background: radial-gradient(ellipse, #020100dc, #07040291 35%, transparent 73%);
-  transform: translateX(calc(var(--look-x) * -0.23)) skewX(-11deg);
+  inset: -5%;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 36%, #f8ad4566, #b273292a 45%, transparent 74%);
+  opacity: 0;
+  transition: opacity 240ms ease;
 }
-.cave-portrait > a {
-  position: relative;
-  display: grid;
-  gap: 0.3rem;
-  color: #ffe8c2;
-  text-align: center;
-  text-decoration: none;
-  filter: drop-shadow(0.35rem 0.48rem 0.32rem #080302de);
-}
-.cave-portrait-name {
-  font: 400 clamp(1rem, 2.1vw, 1.5rem)/1.12 var(--display);
-  text-shadow: 0 0.12rem 0.5rem #050302;
-}
-.cave-portrait > a:is(:hover,:focus-visible) { color: #fff7e8; }
-.cave-wall-photo {
-  display: block;
-  width: 100%;
-  height: clamp(4.1rem, 12svh, 7.4rem);
-  object-fit: cover;
-  filter: sepia(0.18);
-  mask-image: linear-gradient(90deg, transparent, #000 16% 84%, transparent),
-              linear-gradient(transparent, #000 16% 84%, transparent);
-  mask-composite: intersect;
-}
-
-.portrait-departure {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  overflow: hidden;
-}
-.portrait-departure-stage { position: absolute; perspective: 900px; }
-.portrait-departure-turn {
+.cave-opening span {
   position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-.portrait-departure-turn > * {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-}
-.portrait-departure-back {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse, #472b1a, #100b08 82%);
-  color: #ffe8c2;
-  font: 400 clamp(1.1rem, 5vw, 3.7rem)/1.05 var(--display);
+  inset: -0.24em auto auto 50%;
+  min-width: max-content;
+  padding: 0.29em 0.64em;
+  border: 1px solid #dbab6b60;
+  border-radius: 38% 18% 26% 16% / 23% 16% 23% 18%;
+  background: linear-gradient(168deg, #473527, #1a110c 75%);
+  box-shadow: inset 0 1px 1px #e9b97f30, 0 0.24em 0.65em #070301ae;
+  transform: translate(-50%, -52%) rotateY(var(--pitch));
+  font: 700 clamp(0.8rem, 2vw, 1.42rem)/1.12 var(--serif);
   text-align: center;
-  transform: rotateY(180deg);
+  text-shadow: 0 2px #100906;
+  transition: color 240ms ease, box-shadow 240ms ease;
+}
+.cave-opening a:is(:hover, :focus-visible)::before { opacity: 1; }
+.cave-opening a:is(:hover, :focus-visible) span {
+  color: #fff6de;
+  box-shadow: 0 0 1.4rem #ffa94fac, inset 0 0 0.8rem #ffba565b;
 }
 .flashlight-veil {
-  pointer-events: none;
   position: absolute;
-  z-index: 1;
   inset: 0;
-  background: radial-gradient(circle var(--beam-size) at var(--beam-x) var(--beam-y),
-      #ffe4ad10 0%, #ffdcaa04 24%, #04030226 47%, #040302c2 77%, #040302e9 100%);
+  pointer-events: none;
+  background: radial-gradient(circle at var(--beam-x) var(--beam-y), transparent 8%, #10090416 var(--beam-size), #07040358 77%);
 }
-.chamber-exit { z-index: 2; justify-self: center; }
-.world .chamber-exit .trail { background: #2e2116e6; }
+.chamber-exit { position: absolute; z-index: 3; inset: auto 0 clamp(1rem, 4svh, 3rem); text-align: center; pointer-events: none; }
+.chamber-exit .trail { background: #2e2116e6; pointer-events: auto; }
+
+.cave-room-mia { --landscape: url("images/cave-room-mia.webp"); --cave-accent: #ffd7a1; }
+.cave-room-morgan { --landscape: url("images/cave-room-morgan.webp"); --cave-accent: #ffc088; }
+.cave-room-ada { --landscape: url("images/cave-room-ada.webp"); --cave-accent: #e0d5aa; }
+.cave-room-kennedie { --landscape: url("images/cave-room-kennedie.webp"); --cave-accent: #ffd2b5; }
+.cave-room-wilder { --landscape: url("images/cave-room-wilder.webp"); --cave-accent: #eddda6; }
+.cave-room-emma { --landscape: url("images/cave-room-emma.webp"); --cave-accent: #f7c99c; }
+.member-cave {
+  --ground: #130d09;
+  --shade: linear-gradient(0deg, #130d09 0%, #130d0900 38%), linear-gradient(90deg, #130d09af, #130d0930 63%, #130d094d);
+  color: #f5e5cd;
+  background: var(--ground);
+}
+.member-cave .environment-scene {
+  inset: 0 0 auto;
+  height: max(100svh, 51rem);
+}
+.cave-lantern {
+  position: absolute;
+  z-index: -1;
+  inset: 10rem auto auto 4vw;
+  width: min(44rem, 85vw);
+  height: 32rem;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #eba96022, transparent 68%);
+  animation: cave-lantern-glow 5s ease-in-out infinite alternate;
+}
+@keyframes cave-lantern-glow {
+  0%, 73% { opacity: 0.7; }
+  38%, 100% { opacity: 1; }
+}
+.member-cave-content {
+  width: min(100%, 77rem);
+  margin-inline: auto;
+  padding: calc(var(--bar-height) + 1.35rem) clamp(1rem, 5vw, 4rem) 3.5rem;
+}
+.member-cave-content a { color: var(--cave-accent); }
+.cave-room-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(1.35rem, 5.4vw, 5rem);
+  min-height: min(65svh, 36rem);
+  margin-block: clamp(1.1rem, 4vw, 3.3rem) 2.5rem;
+}
+.cave-biography {
+  background: radial-gradient(ellipse at 25% 45%, #170e08e5 8%, #170e08bf 52%, transparent 76%);
+  text-shadow: 0 2px 6px #080402, 0 1px 20px #140b07;
+}
+.cave-biography h1 {
+  margin: 0 0 1.15rem;
+  color: #fff0d6;
+  font: 400 clamp(3rem, 7vw, 6.5rem)/0.94 var(--display);
+}
+.cave-bio-facts {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  font-family: var(--serif);
+}
+.cave-bio-facts div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.65rem; align-items: baseline; }
+.cave-bio-facts dt { color: var(--cave-accent); font-size: 0.92rem; font-weight: 700; }
+.cave-bio-facts dd { margin: 0; font-size: 1.12rem; }
+.cave-inscription {
+  margin-block-start: 1.55rem;
+  padding: 0.88rem 1.15rem;
+  width: fit-content;
+  border-inline-start: 2px solid var(--cave-accent);
+  border-radius: 0 52% 43% 0 / 0 12% 19% 0;
+  background: linear-gradient(100deg, #22160fe8, #22160f8c 74%, transparent);
+  color: var(--cave-accent);
+}
+.cave-inscription h2 { margin: 0; font: 700 0.84rem/1.3 var(--serif); letter-spacing: 0.12em; text-transform: uppercase; }
+.cave-inscription p { margin: 0.1rem 0 0; font: 400 clamp(2rem, 4.4vw, 4.25rem)/1.05 var(--display); text-shadow: 0 0 1.1rem #ffab5170, 0 2px 3px #0e0805; }
+.cave-illustration {
+  padding: clamp(0.85rem, 2.1vw, 1.6rem);
+  border: 1px solid #78593cae;
+  border-radius: 45% 7% 5% 4% / 3% 4% 3% 2%;
+  background: linear-gradient(148deg, #39291fe8, #17100dec 70%);
+  box-shadow: 0 1.5rem 3rem #0a0504a0;
+}
+.cave-illustration h2 { margin: 0 0 0.6rem; font: 400 1.4rem/1.2 var(--display); }
+.cave-illustration a { display: block; }
+.cave-illustration img {
+  display: block;
+  width: 100%;
+  max-height: 53svh;
+  object-fit: contain;
+  background: #130c08;
+  border: 1px solid #967659;
+  transition: filter 230ms ease;
+}
+.cave-illustration a:is(:hover,:focus-visible) img { filter: brightness(1.15); }
+.cave-illustration h3 { margin: 0.85rem 0 0.3rem; color: var(--cave-accent); font: 400 1.25rem/1.2 var(--display); }
+.cave-illustration p { margin-block: 0.4rem 0; }
+.cave-stone-panel,
+.cave-paper {
+  padding: clamp(1rem, 3vw, 2.3rem);
+  border: 1px solid #70523c;
+  border-radius: 4px 16px 8px 10px;
+  background: linear-gradient(139deg, #30251d, #211711 56%, #170e0a);
+  box-shadow: inset 1px 2px #b4864e20, 0 1rem 2rem #08050466;
+}
+.cave-stone-panel > h2,
+.cave-paper > h2,
+.cave-crossroads h2 { margin: 0 0 0.85rem; font: 400 clamp(1.65rem, 4vw, 2.65rem)/1.1 var(--display); }
+.cave-artifact { margin-block: 0.55rem; }
+.cave-artifact > summary {
+  display: list-item;
+  min-height: 2.75rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #887158;
+  border-radius: 5px 12px 7px 9px;
+  background: linear-gradient(155deg, #e1b98d, #c9a17c 45%, #ac8261);
+  box-shadow: inset 0 1px 2px #fff6d589, 0 4px 0 #160e09;
+  font: 700 1.05rem/1.35 var(--serif);
+  cursor: pointer;
+}
+.cave-artifact > summary:is(:hover,:focus-visible) { background: #efcba4; }
+.cave-artifact > p { padding-inline-start: 1rem; }
+.cave-crossroads { margin-block: 2rem; }
+.cave-crossroads div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cave-crossroads a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.48rem 0.9rem;
+  border: 1px solid #8a684a;
+  border-radius: 42% 49% 8px 8px / 18% 15% 8px 8px;
+  background: #2a1c12;
+  text-underline-offset: 0.2em;
+}
+.cave-crossroads a:is(:hover,:focus-visible) { background: #54371e; }
+.cave-paper {
+  margin-block: 1.4rem 0;
+  color: var(--build-ink);
+  background: linear-gradient(140deg, #fbebce, #eed7b4);
+}
+.cave-paper a { color: #713d1c; }
+.cave-paper > [id] { scroll-margin-top: calc(var(--bar-height) + 0.5rem); }
+
+@media (max-width: 43rem) {
+  .central-chamber { min-height: max(100svh, 31rem); }
+  .central-chamber .environment-scene,
+  .cave-foreground { inset-block: 13% 8%; }
+  .cave-opening:nth-child(1) { --y: 36%; --w: 24%; }
+  .cave-opening:nth-child(2) { --y: 38%; --w: 23%; }
+  .cave-opening:nth-child(3) { --y: 40%; --w: 22%; }
+  .cave-opening:nth-child(4) { --y: 62%; --w: 27%; }
+  .cave-opening:nth-child(5) { --y: 61%; --w: 25%; }
+  .cave-opening:nth-child(6) { --y: 64%; --w: 24%; }
+  .cave-opening span { min-width: min(5.5rem, 25vw); }
+  .cave-room-intro { grid-template-columns: minmax(0, 1fr); }
+  .member-cave { --shade: linear-gradient(0deg, #130d09, #130d0955 40%), linear-gradient(90deg, #130d09b8, #130d0940); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .central-chamber { --look-x: 0px !important; --look-y: 0px !important; }
+  .cave-lantern { animation: none; }
+}
 
 .environment-reading {
   --ground: #17100e;
@@ -393,15 +531,6 @@ details[data-pdf] > summary { color: var(--build-ink); }
   .journey .world-nav a { letter-spacing: 0.05em; }
 }
 @media (max-width: 43rem) {
-  .cave-wall { min-height: 23rem; perspective: 620px; }
-  .cave-portrait { width: clamp(7rem, 33vw, 10.75rem); }
-  .cave-portrait:nth-child(1) { --x: 27%; --y: 79%; --z: 54px; }
-  .cave-portrait:nth-child(2) { --x: 25%; --y: 16%; }
-  .cave-portrait:nth-child(3) { --x: 79%; --y: 26%; --z: -135px; }
-  .cave-portrait:nth-child(4) { --x: 81%; --y: 54%; }
-  .cave-portrait:nth-child(5) { --x: 73%; --y: 88%; --z: 43px; }
-  .cave-portrait:nth-child(6) { --x: 27%; --y: 45%; }
-  .cave-wall-photo { height: clamp(3.5rem, 9svh, 5.6rem); }
   .stone-discovery { grid-template-columns: minmax(0,1fr); max-width: 32rem; gap: 0.85rem; }
   .stone-discovery .station-image { order: 0; }
   .station-image img { max-height: 31svh; }
@@ -414,9 +543,4 @@ details[data-pdf] > summary { color: var(--build-ink); }
   .team-posters .poster { padding: 0.45rem; }
   .team-posters .poster p { font-size: 0.86rem; }
   .station-path .trail { font-size: 0.71rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flashlight-chamber { --look-x: 0px !important; --look-y: 0px !important; }
-  .flashlight-veil { background: #06040290; }
-  .cave-wall { z-index: 2; }
 }
