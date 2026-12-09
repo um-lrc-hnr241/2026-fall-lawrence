@@ -7,7 +7,7 @@
   <title>Logs of Lawrence</title>
   <link rel="preload" as="image" href="images/cave-threshold.webp">
   <link rel="stylesheet" href="world.css?v=1">
-  <link rel="stylesheet" href="journey.css?v=10">
+  <link rel="stylesheet" href="journey.css?v=12">
   <script src="world.js?v=7" defer></script>
 </head>
 <body class="world journey">
@@ -188,6 +188,11 @@
               <img src="images/build-6-preview.webp" alt="First page of the Team Conclusion" width="417" height="540" loading="lazy">
               <span>Read Build 6 <span aria-hidden="true">↗</span></span>
             </a>
+            <a class="poster bibliography-poster" href="builds/bibliography.pdf" data-reader="team-bibliography">
+              <strong>Bibliography</strong>
+              <img src="images/bibliography-preview.webp" alt="First page of the bibliography" width="418" height="540" loading="lazy">
+              <span>Read Bibliography <span aria-hidden="true">↗</span></span>
+            </a>
           </div>
         </section>
         <div class="passage-path">
@@ -273,6 +278,15 @@
       <div class="build-transcript"></div>
     </details>
     <object class="reader-pdf" data="builds/build-6.pdf" type="application/pdf" aria-label="Build 6 PDF preview"></object>
+  </template>
+
+  <template id="team-bibliography" data-title="Bibliography">
+    <p><a href="builds/bibliography.pdf">Open Bibliography PDF</a></p>
+    <details class="reader-build" data-pdf="builds/bibliography.pdf">
+      <summary>Read the bibliography transcript</summary>
+      <div class="build-transcript"></div>
+    </details>
+    <object class="reader-pdf" data="builds/bibliography.pdf" type="application/pdf" aria-label="Bibliography PDF preview"></object>
   </template>
 
   <template id="art-cave-image" data-title="Cave image">

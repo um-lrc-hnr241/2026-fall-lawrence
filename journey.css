@@ -238,7 +238,17 @@
 .station-path { justify-content: space-between; }
 
 .build-outpost { width: min(100%, 44rem); margin-inline: auto; margin-block: auto 0; }
-.team-posters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(0.8rem, 2vw, 1.5rem); }
+.team-posters {
+  --poster-gap: clamp(0.8rem, 2vw, 1.5rem);
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--poster-gap);
+}
+.bibliography-poster {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - var(--poster-gap)) / 2);
+}
 .team-posters .poster { align-content: start; grid-template-rows: none; grid-auto-rows: min-content; text-align: center; }
 .team-posters .poster p { margin: 0; line-height: 1.25; }
 .team-posters .poster img { width: 100%; height: clamp(6.2rem, 18vh, 11rem); max-height: none; object-fit: cover; object-position: 50% 8%; }
