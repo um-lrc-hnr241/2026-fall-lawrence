@@ -544,3 +544,47 @@ details[data-pdf] > summary { color: var(--build-ink); }
   .team-posters .poster p { font-size: 0.86rem; }
   .station-path .trail { font-size: 0.71rem; }
 }
+
+.mia-build-seven p {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.mia-build-seven .build-transition {
+  color: inherit;
+  background: #f2d488;
+  border-radius: 0.14em;
+  box-decoration-break: clone;
+}
+
+.build-revision {
+  cursor: help;
+  text-decoration: underline #944532;
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.17em;
+  text-indent: 0;
+}
+
+.build-revision:focus-visible {
+  outline: 2px solid #87431e;
+  outline-offset: 2px;
+  border-radius: 0.15em;
+}
+
+.build-revision-tooltip {
+  position: fixed;
+  z-index: 15;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding: 0.48rem 0.7rem;
+  border: 1px solid #916441;
+  border-radius: 0.35rem;
+  color: #fff2dc;
+  background: #3d281c;
+  box-shadow: 0 0.28rem 0.85rem #1f10064d;
+  font: 0.92rem/1.4 Georgia, serif;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  pointer-events: none;
+}

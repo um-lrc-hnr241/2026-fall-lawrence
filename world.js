@@ -315,3 +315,78 @@ if (typeof reader?.showModal === "function") {
   });
   reader.addEventListener("close", () => { if (!reader.open) readerBody.replaceChildren(); });
 }
+
+let revisionTrigger;
+let revisionTooltip;
+
+function hideRevisionNote() {
+  revisionTrigger?.removeAttribute("aria-describedby");
+  revisionTrigger = null;
+  if (revisionTooltip) revisionTooltip.hidden = true;
+}
+
+function showRevisionNote(trigger, point) {
+  if (revisionTrigger === trigger) return;
+  hideRevisionNote();
+  if (!revisionTooltip) {
+    revisionTooltip = document.createElement("div");
+    revisionTooltip.id = "build-revision-tooltip";
+    revisionTooltip.className = "build-revision-tooltip";
+    revisionTooltip.setAttribute("role", "tooltip");
+    document.body.append(revisionTooltip);
+  }
+
+  revisionTrigger = trigger;
+  revisionTooltip.textContent = trigger.dataset.revisionNote;
+  revisionTooltip.hidden = false;
+  const anchor = trigger.getClientRects()[0];
+  const x = point?.clientX ?? anchor.left;
+  const y = point?.clientY ?? anchor.bottom;
+  const { width, height } = revisionTooltip.getBoundingClientRect();
+  const margin = 8;
+  revisionTooltip.style.left = `${Math.max(margin, Math.min(x, innerWidth - width - margin))}px`;
+  revisionTooltip.style.top = `${Math.max(margin, Math.min(
+    y + 12 + height <= innerHeight - margin ? y + 12 : y - height - 12,
+    innerHeight - height - margin
+  ))}px`;
+  trigger.setAttribute("aria-describedby", revisionTooltip.id);
+}
+
+document.addEventListener("pointerover", (event) => {
+  const trigger = event.target.closest("[data-revision-note]");
+  if (trigger && event.pointerType !== "touch") showRevisionNote(trigger, event);
+});
+
+document.addEventListener("pointerout", (event) => {
+  if (!revisionTrigger || event.pointerType === "touch" ||
+      !revisionTrigger.contains(event.target) || revisionTrigger.contains(event.relatedTarget)) return;
+  if (document.activeElement !== revisionTrigger) hideRevisionNote();
+});
+
+document.addEventListener("focusin", (event) => {
+  const trigger = event.target.closest("[data-revision-note]");
+  if (trigger) showRevisionNote(trigger);
+});
+
+document.addEventListener("focusout", (event) => {
+  if (event.target === revisionTrigger) hideRevisionNote();
+});
+
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-revision-note]");
+  if (trigger) showRevisionNote(trigger, event.detail ? event : null);
+  else hideRevisionNote();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && revisionTrigger) hideRevisionNote();
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const trigger = event.target.closest("[data-revision-note]");
+  if (trigger) {
+    event.preventDefault();
+    showRevisionNote(trigger);
+  }
+});
+
+window.addEventListener("scroll", hideRevisionNote, { passive: true });
+window.addEventListener("resize", hideRevisionNote);
