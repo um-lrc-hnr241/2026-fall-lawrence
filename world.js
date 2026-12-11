@@ -22,6 +22,15 @@ function showEnvironment(next, focusHeading) {
   }
 }
 
+async function prepareBackdrop(cave) {
+  const imageUrl = getComputedStyle(cave).getPropertyValue("--landscape").trim().match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+  if (imageUrl) {
+    const backdrop = new Image();
+    backdrop.src = imageUrl;
+    await backdrop.decode().catch(() => {});
+  }
+}
+
 async function loadMemberCave(cave) {
   const response = await fetch(cave.dataset.profile);
   if (!response.ok) throw new Error("Member cave unavailable");
@@ -36,74 +45,93 @@ async function loadMemberCave(cave) {
     room.querySelector(`[aria-labelledby="${id}"]`)?.setAttribute("aria-labelledby", heading.id);
   }
 
-  const imageUrl = getComputedStyle(cave).getPropertyValue("--landscape").trim().match(/^url\(["']?(.*?)["']?\)$/)?.[1];
-  if (imageUrl) {
-    const backdrop = new Image();
-    backdrop.src = imageUrl;
-    await backdrop.decode().catch(() => {});
-  }
+  await prepareBackdrop(cave);
 
   if (cave.dataset.loaded) return;
   cave.replaceChildren(...room.childNodes);
   cave.dataset.loaded = "true";
 }
 
-async function enterThroughTunnel(next, entrance, ready, focusHeading) {
-  const chamber = activeEnvironment;
+async function travelThroughTunnel(next, opening, ready, focusHeading, returning) {
+  const previous = activeEnvironment;
   const approachDuration = 1080;
   const arrivalDuration = 720;
+  const labelDuration = 360;
   const travelEasing = "cubic-bezier(0.47, 0, 0.44, 1)";
-  const x = entrance.left + entrance.width / 2;
-  const y = entrance.top + entrance.height / 2;
-  const shiftX = innerWidth / 2 - x;
-  const shiftY = innerHeight / 2 - y;
-  const zoom = Math.min(6, Math.max(3.8, innerWidth / entrance.width * 0.78));
+  const toTunnel = [
+    { opacity: 0, transform: "scale(1.02)" },
+    { opacity: 0, transform: "scale(1.08)", offset: 0.46 },
+    { opacity: 1, transform: "scale(1.34)" }
+  ];
+  const fromTunnel = [
+    { opacity: 1, transform: "scale(1.34)" },
+    { opacity: 0, transform: "scale(1.50)" }
+  ];
+  for (const frame of [...toTunnel, ...fromTunnel]) frame.backgroundColor = "#0b0705";
+
   const animations = [];
   const travel = { cancel: () => animations.forEach((animation) => animation.cancel()) };
   walk = travel;
-  const play = (element, frames, duration) => {
-    const animation = element.animate(frames, { duration, easing: travelEasing, fill: "both" });
+  const play = (element, frames, duration, delay = 0) => {
+    const animation = element.animate(frames, {
+      duration, delay, easing: travelEasing, fill: "both", direction: returning ? "reverse" : "normal"
+    });
     animations.push(animation);
     return animation;
   };
 
-  for (const layer of chamber.querySelectorAll(".environment-scene, .cave-foreground, .flashlight-veil")) {
-    const bounds = layer.getBoundingClientRect();
-    const transformOrigin = `${x - bounds.left}px ${y - bounds.top}px`;
-    play(layer, [
-      { transformOrigin, transform: "translate3d(0, 0, 0) scale(1)" },
-      { transformOrigin, transform: `translate3d(${shiftX}px, ${shiftY}px, 0) scale(${zoom})` }
-    ], approachDuration);
+  function animateChamber(chamber) {
+    const entrance = opening.getBoundingClientRect();
+    const x = entrance.left + entrance.width / 2;
+    const y = entrance.top + entrance.height / 2;
+    const shiftX = innerWidth / 2 - x;
+    const shiftY = innerHeight / 2 - y;
+    const zoom = Math.min(6, Math.max(3.8, innerWidth / entrance.width * 0.78));
+    for (const layer of chamber.querySelectorAll(".environment-scene, .cave-foreground, .flashlight-veil")) {
+      const bounds = layer.getBoundingClientRect();
+      const transformOrigin = `${x - bounds.left}px ${y - bounds.top}px`;
+      play(layer, [
+        { transformOrigin, transform: "translate3d(0, 0, 0) scale(1)" },
+        { transformOrigin, transform: `translate3d(${shiftX}px, ${shiftY}px, 0) scale(${zoom})` }
+      ], approachDuration);
+    }
+    for (const label of chamber.querySelectorAll(".chamber-paths, .chamber-instruction, .chamber-exit")) {
+      const delay = returning ? approachDuration - labelDuration : 0;
+      play(label, [{ opacity: 1 }, { opacity: 0 }], labelDuration, delay);
+    }
   }
-  for (const label of chamber.querySelectorAll(".chamber-paths, .chamber-instruction, .chamber-exit")) {
-    play(label, [{ opacity: 1 }, { opacity: 0 }], 360);
-  }
-  const cover = play(corridor, [
-    { opacity: 0, transform: "scale(1.02)", backgroundColor: "#0b0705" },
-    { opacity: 0, transform: "scale(1.08)", backgroundColor: "#0b0705", offset: 0.46 },
-    { opacity: 1, transform: "scale(1.34)", backgroundColor: "#0b0705" }
-  ], approachDuration);
 
-  try {
-    // Hold inside the tunnel until the destination art and content are ready.
-    await Promise.all([cover.finished, ready]);
-    if (walk !== travel) return;
-    showEnvironment(next, focusHeading);
-    play(next.querySelector(".environment-scene"), [
+  function animateMember(room) {
+    play(room.querySelector(".environment-scene"), [
       { transform: "scale(1.15)" },
       { transform: "scale(1)" }
     ], arrivalDuration);
-    play(next.querySelector(".member-cave-content"), [
+    play(room.querySelector(".member-cave-content"), [
       { opacity: 0, transform: "translateY(12px)" },
       { opacity: 0, transform: "translateY(9px)", offset: 0.2 },
       { opacity: 1, transform: "translateY(0)" }
     ], arrivalDuration);
-    await play(corridor, [
-      { opacity: 1, transform: "scale(1.34)", backgroundColor: "#0b0705" },
-      { opacity: 0, transform: "scale(1.50)", backgroundColor: "#0b0705" }
-    ], arrivalDuration).finished;
+  }
+
+  try {
+    if (returning) animateMember(previous);
+    else animateChamber(previous);
+    const cover = returning ? play(corridor, fromTunnel, arrivalDuration) : play(corridor, toTunnel, approachDuration);
+
+    // Keep the corridor opaque while the destination loads and the scene changes.
+    await Promise.all([cover.finished, ready]);
+    if (walk !== travel) return;
+    showEnvironment(next, focusHeading);
+
+    if (returning) animateChamber(next);
+    else animateMember(next);
+    const reveal = returning ? play(corridor, toTunnel, approachDuration) : play(corridor, fromTunnel, arrivalDuration);
+    await reveal.finished;
   } catch {
-    if (walk === travel) window.location.assign(next.dataset.profile);
+    if (walk === travel) {
+      if (returning) showEnvironment(next, focusHeading);
+      else window.location.assign(next.dataset.profile);
+    }
   } finally {
     travel.cancel();
     if (walk === travel) walk = null;
@@ -121,9 +149,18 @@ async function enterEnvironment(focusHeading = false, entrance) {
   }
   if (next === activeEnvironment) return;
   const ready = next.dataset.profile && !next.dataset.loaded ? loadMemberCave(next) : Promise.resolve();
-  if (entrance && next.matches(".member-cave") && !motionPreference.matches && corridor.animate) {
-    await enterThroughTunnel(next, entrance, ready, focusHeading);
-    return;
+  if (!motionPreference.matches && corridor.animate) {
+    if (entrance && next.matches(".member-cave")) {
+      await travelThroughTunnel(next, entrance, ready, focusHeading, false);
+      return;
+    }
+    if (next.matches(".central-chamber") && activeEnvironment?.matches(".member-cave")) {
+      const opening = next.querySelector(`[data-cave-target="${activeEnvironment.id}"]`)?.closest(".cave-opening");
+      if (opening) {
+        await travelThroughTunnel(next, opening, prepareBackdrop(next), focusHeading, true);
+        return;
+      }
+    }
   }
 
   try {
@@ -182,7 +219,7 @@ if (environments.length) {
     event.preventDefault();
     const hash = `#${destination}`;
     if (window.location.hash !== hash) {
-      const entrance = link.closest(".cave-opening")?.getBoundingClientRect();
+      const entrance = link.closest(".cave-opening");
       window.history.pushState(null, "", hash);
       enterEnvironment(true, entrance);
     } else if (activeEnvironment?.id === destination) {
