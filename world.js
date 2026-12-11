@@ -279,7 +279,8 @@ async function loadBuild(details) {
   details.dataset.loading = "true";
   transcript.textContent = "Loading build text…";
   try {
-    const response = await fetch(details.dataset.pdf.replace(/\.pdf$/, ".html"));
+    const transcriptUrl = details.dataset.transcript || details.dataset.pdf.replace(/\.pdf$/, ".html");
+    const response = await fetch(transcriptUrl);
     if (!response.ok) throw new Error("Build text unavailable");
     const document = new DOMParser().parseFromString(await response.text(), "text/html");
     const article = document.querySelector("article.build-document");

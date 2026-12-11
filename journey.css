@@ -551,10 +551,13 @@ details[data-pdf] > summary { color: var(--build-ink); }
 }
 
 .mia-build-seven .build-transition {
-  color: inherit;
-  background: #f2d488;
-  border-radius: 0.14em;
-  box-decoration-break: clone;
+  color: #255b57;
+  cursor: help;
+}
+
+.build-transition:focus-visible {
+  outline: 2px solid #255b57;
+  outline-offset: 2px;
 }
 
 .build-revision {
